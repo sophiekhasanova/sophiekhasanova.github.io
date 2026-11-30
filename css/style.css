@@ -77,6 +77,10 @@ button:focus-visible,
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .rounded {
   border-radius: 12px;
@@ -129,6 +133,10 @@ button:focus-visible,
   border: 1px solid #dadce0;
   border-radius: 16px;
   background: #ffffff;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .crow-body {
   flex: 1 1 200px;
@@ -253,6 +261,10 @@ button:focus-visible,
   font-weight: 600;
   font-size: 16px;
   box-shadow: 0 8px 20px -10px #6e3be0aa;
+  transition:
+    background 0.3s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s;
 }
 .bubble {
   align-self: flex-start;
@@ -618,12 +630,6 @@ html {
 .case:hover > div:first-child {
   filter: drop-shadow(0 22px 30px #17181c1f);
 }
-.crow {
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s,
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
 .crow:hover {
   transform: translateY(-2px);
   border-color: #b8bcc4;
@@ -757,7 +763,6 @@ html {
     transform: translateY(-10px);
   }
 }
-/* Archive 001 card */
 .arc {
   aspect-ratio: 4/3;
   background: #12110f;
@@ -1361,12 +1366,6 @@ html {
     transform: none !important;
   }
 }
-.hcta {
-  transition:
-    background 0.3s,
-    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.3s;
-}
 .hcta:hover {
   background: #5a2bc4 !important;
   color: #fff !important;
@@ -1378,12 +1377,6 @@ html {
 }
 .hcta:hover .harr {
   transform: translateX(3px);
-}
-.schip {
-  transition:
-    border-color 0.2s,
-    color 0.2s,
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .schip:hover {
   border-color: #6e3be0 !important;

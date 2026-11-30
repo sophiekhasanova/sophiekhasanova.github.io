@@ -4,11 +4,11 @@
   var hasIO = 'IntersectionObserver' in window;
   var header = document.querySelector('.hdr');
 
-  var HEADER_HIDE_AFTER = 140; // px scrolled before the mobile header can hide
-  var SCROLL_THRESHOLD = 6; // px of movement that counts as a scroll direction
-  var REVEAL_STAGGER = 70; // ms between items revealed together
+  var HEADER_HIDE_AFTER = 140;
+  var SCROLL_THRESHOLD = 6;
+  var REVEAL_STAGGER = 70;
 
-  // Pause case mockup animations while they are off screen
+  // pause mockups off screen
   function pauseOffscreenMockups() {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -21,7 +21,6 @@
     });
   }
 
-  // Mobile: simple fade-in on scroll instead of scroll-driven animations
   function revealOnScroll() {
     document.documentElement.classList.add('js-io');
 
@@ -40,7 +39,6 @@
     });
   }
 
-  // Mobile: hide the header when scrolling down, show it when scrolling up
   function autoHideHeader() {
     var lastY = window.scrollY;
     var ticking = false;
@@ -64,7 +62,6 @@
     }, { passive: true });
   }
 
-  // "Say hi" menu with Telegram and email
   function setupContactMenu() {
     var menu = createContactMenu();
     var openButton = null;
@@ -102,7 +99,7 @@
       btn.setAttribute('aria-expanded', 'false');
     });
 
-    // capture phase, so it runs before the anchor link handler
+    // capture, so it runs before the anchor handler
     document.addEventListener('click', onClick, true);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') close();
@@ -123,7 +120,6 @@
     return menu;
   }
 
-  // Anchor links: scroll with an offset for the sticky header
   function setupAnchorLinks() {
     document.addEventListener('click', function (e) {
       var link = e.target.closest && e.target.closest('a[href^="#"]');
@@ -150,7 +146,6 @@
     return top + window.scrollY - offset;
   }
 
-  // Hero: Design / Build toggle
   function setupModeToggle(hero) {
     var buttons = hero.querySelectorAll('.seg');
 
@@ -169,7 +164,6 @@
     setMode('design');
   }
 
-  // Contact section: copy email button
   function setupCopyButton(btn) {
     btn.addEventListener('click', function () {
       try {
