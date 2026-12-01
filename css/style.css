@@ -30,7 +30,7 @@ button:focus-visible,
 }
 .section-title {
   margin: 0;
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: clamp(36px, 4.2vw, 60px);
   letter-spacing: -0.035em;
@@ -101,7 +101,7 @@ button:focus-visible,
 }
 .card-title {
   margin: 0;
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: 22px;
   letter-spacing: -0.02em;
@@ -202,7 +202,7 @@ button:focus-visible,
   padding: 16px 0;
 }
 .dl-term {
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: 18px;
   letter-spacing: -0.01em;
@@ -225,7 +225,7 @@ button:focus-visible,
 .page {
   background: #fcfcfb;
   color: #17181c;
-  font-family: "Funnel Sans", system-ui, sans-serif;
+  font-family: "Funnel Sans", "Onest", system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.55;
   overflow-x: clip;
@@ -291,7 +291,7 @@ button:focus-visible,
 }
 .title-lg {
   margin: 0;
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: clamp(26px, 2.4vw, 32px);
   letter-spacing: -0.025em;
@@ -397,7 +397,7 @@ a.cbtn {
   flex-wrap: wrap;
 }
 .footer-tagline {
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 500;
   font-size: clamp(20px, 2vw, 26px);
   letter-spacing: -0.015em;
@@ -528,6 +528,7 @@ a.cbtn {
   height: 44px;
   font:
     500 15px "Funnel Sans",
+    "Onest",
     sans-serif;
   cursor: pointer;
   background: transparent;
@@ -1176,7 +1177,7 @@ html {
 }
 .tlh {
   margin: 12px 0 6px;
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: clamp(24px, 2.2vw, 30px);
   letter-spacing: -0.02em;
@@ -1244,7 +1245,7 @@ html {
 }
 .skh {
   margin: 0;
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: clamp(24px, 2.2vw, 28px);
   letter-spacing: -0.02em;
@@ -1293,14 +1294,14 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: 17px;
   margin-bottom: 8px;
 }
 .sth {
   margin: 0;
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: 22px;
   letter-spacing: -0.015em;
@@ -1522,7 +1523,7 @@ section[id] {
 }
 .fh {
   margin: 0;
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Funnel Display", "Onest", sans-serif;
   font-weight: 600;
   font-size: 20px;
   letter-spacing: -0.015em;
@@ -1580,6 +1581,7 @@ section[id] {
   text-decoration: none;
   font:
     600 15px "Funnel Sans",
+    "Onest",
     sans-serif;
 }
 .hipop a:hover,
@@ -1602,6 +1604,7 @@ section[id] {
   text-decoration: none;
   font:
     600 13px/1 "Funnel Sans",
+    "Onest",
     sans-serif;
   letter-spacing: 0.02em;
   color: #5e626b;
@@ -1676,4 +1679,16 @@ html.leaving body {
   .lang {
     order: 4;
   }
+}
+html[lang="uk"] [data-mode] h1 {
+  font-size: clamp(38px, 6.4vw, 92px) !important;
+}
+html[lang="uk"] main h1 {
+  font-size: clamp(36px, 5.4vw, 80px) !important;
+}
+html[lang="uk"] .section-title {
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+html[lang="uk"] h2[style*="3.6vw"] {
+  font-size: clamp(28px, 3vw, 44px) !important;
 }
