@@ -1,8 +1,10 @@
 (function () {
-  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isMobile = window.matchMedia && matchMedia('(max-width:760px)').matches;
-  var hasIO = 'IntersectionObserver' in window;
-  var header = document.querySelector('.hdr');
+  var reduceMotion =
+    window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isMobile = window.matchMedia && matchMedia("(max-width:760px)").matches;
+  var hasIO = "IntersectionObserver" in window;
+  var header = document.querySelector(".hdr");
+  var isUk = document.documentElement.lang === "uk";
 
   var HEADER_HIDE_AFTER = 140;
   var SCROLL_THRESHOLD = 6;
@@ -10,31 +12,37 @@
 
   // pause mockups off screen
   function pauseOffscreenMockups() {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle('off', !entry.isIntersecting);
-      });
-    }, { rootMargin: '80px 0px' });
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.classList.toggle("off", !entry.isIntersecting);
+        });
+      },
+      { rootMargin: "80px 0px" },
+    );
 
-    document.querySelectorAll('.mk').forEach(function (mk) {
+    document.querySelectorAll(".mk").forEach(function (mk) {
       observer.observe(mk);
     });
   }
 
   function revealOnScroll() {
-    document.documentElement.classList.add('js-io');
+    document.documentElement.classList.add("js-io");
 
-    var observer = new IntersectionObserver(function (entries) {
-      var n = 0;
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.style.transitionDelay = n++ * REVEAL_STAGGER + 'ms';
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -6% 0px' });
+    var observer = new IntersectionObserver(
+      function (entries) {
+        var n = 0;
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.style.transitionDelay = n++ * REVEAL_STAGGER + "ms";
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px" },
+    );
 
-    document.querySelectorAll('.rv,.rv2').forEach(function (el) {
+    document.querySelectorAll(".rv,.rv2").forEach(function (el) {
       observer.observe(el);
     });
   }
@@ -48,18 +56,22 @@
       var goingDown = y > lastY + SCROLL_THRESHOLD;
       var goingUp = y < lastY - SCROLL_THRESHOLD;
 
-      if (goingDown && y > HEADER_HIDE_AFTER) header.classList.add('hid');
-      else if (goingUp || y < HEADER_HIDE_AFTER) header.classList.remove('hid');
+      if (goingDown && y > HEADER_HIDE_AFTER) header.classList.add("hid");
+      else if (goingUp || y < HEADER_HIDE_AFTER) header.classList.remove("hid");
 
       lastY = y;
       ticking = false;
     }
 
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    }, { passive: true });
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
   }
 
   function setupContactMenu() {
@@ -68,21 +80,21 @@
 
     function open(btn) {
       var rect = btn.getBoundingClientRect();
-      menu.style.top = rect.bottom + 8 + 'px';
-      menu.style.right = Math.max(12, window.innerWidth - rect.right) + 'px';
-      menu.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true');
+      menu.style.top = rect.bottom + 8 + "px";
+      menu.style.right = Math.max(12, window.innerWidth - rect.right) + "px";
+      menu.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
       openButton = btn;
     }
 
     function close() {
-      menu.classList.remove('open');
-      if (openButton) openButton.setAttribute('aria-expanded', 'false');
+      menu.classList.remove("open");
+      if (openButton) openButton.setAttribute("aria-expanded", "false");
       openButton = null;
     }
 
     function onClick(e) {
-      var btn = e.target.closest && e.target.closest('.hcta');
+      var btn = e.target.closest && e.target.closest(".hcta");
       if (btn) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -94,52 +106,58 @@
       else if (menu.contains(e.target)) setTimeout(close, 50);
     }
 
-    document.querySelectorAll('.hcta').forEach(function (btn) {
-      btn.setAttribute('aria-haspopup', 'menu');
-      btn.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll(".hcta").forEach(function (btn) {
+      btn.setAttribute("aria-haspopup", "menu");
+      btn.setAttribute("aria-expanded", "false");
     });
 
     // capture, so it runs before the anchor handler
-    document.addEventListener('click', onClick, true);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
     });
-    window.addEventListener('scroll', function () {
-      if (openButton) close();
-    }, { passive: true });
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (openButton) close();
+      },
+      { passive: true },
+    );
   }
 
   function createContactMenu() {
-    var menu = document.createElement('div');
-    menu.className = 'hipop';
-    menu.setAttribute('role', 'menu');
+    var menu = document.createElement("div");
+    menu.className = "hipop";
+    menu.setAttribute("role", "menu");
     menu.innerHTML =
       '<a role="menuitem" href="https://t.me/kalvaaani" target="_blank" rel="noopener">Telegram<span>@kalvaaani</span></a>' +
-      '<a role="menuitem" href="mailto:sophieekhasanova@gmail.com">Email<span>Gmail</span></a>';
+      '<a role="menuitem" href="mailto:sophieekhasanova@gmail.com">' +
+      (isUk ? "Пошта" : "Email") +
+      "<span>Gmail</span></a>";
     document.body.appendChild(menu);
     return menu;
   }
 
   function setupAnchorLinks() {
-    document.addEventListener('click', function (e) {
+    document.addEventListener("click", function (e) {
       var link = e.target.closest && e.target.closest('a[href^="#"]');
       if (!link) return;
 
-      var id = link.getAttribute('href').slice(1);
+      var id = link.getAttribute("href").slice(1);
       var target = document.getElementById(id);
       if (!target) return;
 
       e.preventDefault();
       window.scrollTo({
         top: scrollTargetY(id, target),
-        behavior: reduceMotion ? 'auto' : 'smooth'
+        behavior: reduceMotion ? "auto" : "smooth",
       });
-      history.replaceState(null, '', '#' + id);
+      history.replaceState(null, "", "#" + id);
     });
   }
 
   function scrollTargetY(id, target) {
-    if (id === 'top') return 0;
+    if (id === "top") return 0;
     var top = target.getBoundingClientRect().top;
     var headerHeight = header ? header.getBoundingClientRect().height : 0;
     var offset = isMobile && top > 0 ? 16 : headerHeight + 24;
@@ -147,32 +165,50 @@
   }
 
   function setupModeToggle(hero) {
-    var buttons = hero.querySelectorAll('.seg');
+    var buttons = hero.querySelectorAll(".seg");
 
     function setMode(mode) {
-      hero.className = mode === 'design' ? 'is-design' : 'is-build';
+      hero.className = mode === "design" ? "is-design" : "is-build";
       buttons.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.set === mode);
+        btn.setAttribute("aria-pressed", btn.dataset.set === mode);
       });
     }
 
     buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener("click", function () {
         setMode(btn.dataset.set);
       });
     });
-    setMode('design');
+    setMode("design");
   }
 
   function setupCopyButton(btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener("click", function () {
       try {
         navigator.clipboard.writeText(btn.dataset.copy);
       } catch (err) {}
-      btn.textContent = 'Copied';
+      btn.textContent = isUk ? "Скопійовано" : "Copied";
       setTimeout(function () {
-        btn.textContent = 'Copy';
+        btn.textContent = isUk ? "Копіювати" : "Copy";
       }, 1600);
+    });
+  }
+
+  function setupLanguageSwitch(link) {
+    link.addEventListener("click", function (e) {
+      if (reduceMotion || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      link.classList.add("go");
+      document.documentElement.classList.add("leaving");
+      setTimeout(function () {
+        location.href = link.href + location.hash;
+      }, 450);
+    });
+
+    // reset when the page comes back from the back/forward cache
+    window.addEventListener("pageshow", function () {
+      link.classList.remove("go");
+      document.documentElement.classList.remove("leaving");
     });
   }
 
@@ -182,9 +218,12 @@
   setupContactMenu();
   setupAnchorLinks();
 
-  var hero = document.querySelector('[data-mode]');
+  var hero = document.querySelector("[data-mode]");
   if (hero) setupModeToggle(hero);
 
-  var copyButton = document.querySelector('[data-copy]');
+  var langLink = document.querySelector(".lang");
+  if (langLink) setupLanguageSwitch(langLink);
+
+  var copyButton = document.querySelector("[data-copy]");
   if (copyButton) setupCopyButton(copyButton);
 })();
