@@ -700,37 +700,6 @@ html {
     transform: scaleY(0.5);
   }
 }
-@keyframes check {
-  0%,
-  12% {
-    background: #fff;
-    border-color: #b9bed0;
-  }
-  22%,
-  82% {
-    background: #3d5bd9;
-    border-color: #3d5bd9;
-  }
-  92%,
-  100% {
-    background: #fff;
-    border-color: #b9bed0;
-  }
-}
-@keyframes tick {
-  0%,
-  12% {
-    opacity: 0;
-  }
-  22%,
-  82% {
-    opacity: 1;
-  }
-  92%,
-  100% {
-    opacity: 0;
-  }
-}
 @keyframes strike {
   0%,
   12% {
@@ -1691,4 +1660,78 @@ html[lang="uk"] .section-title {
 }
 html[lang="uk"] h2[style*="3.6vw"] {
   font-size: clamp(28px, 3vw, 44px) !important;
+}
+.shz {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: linear-gradient(180deg, #101622, #1a2231);
+}
+.shz-sky {
+  position: absolute;
+  left: 22%;
+  top: 14%;
+  width: 34%;
+  height: 58%;
+  border-radius: 46% 46% 0 0 / 22% 22% 0 0;
+  background: linear-gradient(180deg, #d5dbe2, #8c97a4 70%, #5c6673);
+  box-shadow: 0 0 0 10px #1f2734, 0 0 60px 10px #8c97a433;
+}
+.shz-figure {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 14%;
+  height: 34%;
+  transform: translateX(-50%);
+  border-radius: 40% 40% 8% 8%;
+  background: #1a1f28;
+}
+.shz-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 58%;
+  width: 70%;
+  background: radial-gradient(circle, #5c6676 1.5px, transparent 2px) 10px 12px / 30px 30px,
+    linear-gradient(90deg, #343c4a, #485262 40%, #3a4250);
+  border-left: 2px solid #6f8fff;
+  box-shadow: -8px 0 24px -6px #6f8fffaa;
+  animation: shz-door 7s ease-in-out infinite;
+}
+.shz-chip {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #ffffff14;
+  color: #c9d3e6;
+  font: 500 11px/1 "Funnel Sans", "Onest", sans-serif;
+}
+.shz-title {
+  position: absolute;
+  left: 16px;
+  bottom: 8px;
+  color: #e8ecf7;
+  font: 700 clamp(44px, 6vw, 72px) / 1 "Onest", "Funnel Display", sans-serif;
+  letter-spacing: -0.02em;
+}
+@keyframes shz-door {
+  0%,
+  15% {
+    transform: translateX(30%);
+  }
+  50%,
+  70% {
+    transform: translateX(-36%);
+  }
+  100% {
+    transform: translateX(30%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shz-door {
+    animation: none;
+  }
 }
