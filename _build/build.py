@@ -4,7 +4,6 @@
 Run: python3 _build/build.py
 """
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -220,7 +219,7 @@ T = {
     ),
 }
 
-VERSION = "21"
+VERSION = "22"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -418,8 +417,6 @@ def home(t, depth):
         ad_card(p2, 1, 5),
         ad_card(p2, 7, 6),
     ]
-    # second copy for the looping strip on phones, hidden elsewhere
-    clones = [re.sub(r'^<(a|button) class="card ', r'<\1 tabindex="-1" aria-hidden="true" class="card card-clone ', x).replace(' fetchpriority="high"', ' loading="lazy"') for x in desk]
 
     def case(x):
         visual = (f'<img src="{a}work/{x["img"]}" width="808" height="632" alt="{x["alt"]}" loading="lazy" decoding="async">'
@@ -454,7 +451,6 @@ def home(t, depth):
 <section class="hero">
 <div class="desk" role="group" aria-label="{t['desk_label']}">
 {chr(10).join(desk)}
-{chr(10).join(clones)}
 </div>
 <div class="wrap hero-text">
 <p class="status"><i aria-hidden="true"></i>{t['status']}</p>

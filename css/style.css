@@ -465,9 +465,6 @@ html.leaving body {
     0 1px 2px #1414160f,
     0 22px 44px -18px #14141640;
 }
-.card-clone {
-  display: none;
-}
 .card-1 { --x: 3%; --y: 9%; --w: 21%; --r: -6deg; }
 .card-2 { --x: 15%; --y: 63%; --w: 11%; --r: 4deg; }
 .card-3 { --x: 76%; --y: 5%; --w: 20%; --r: 5deg; }
@@ -1135,40 +1132,10 @@ html.sheet-lock {
   .hero-actions .btn {
     flex: 1 1 auto;
   }
-  /* on phones the cards become a slow looping strip */
+  /* on phones the first screen is just the text */
   .desk {
-    display: flex;
-    width: max-content;
-    height: auto;
-    margin-top: 32px;
-    padding: 14px 0 28px;
-    animation: strip 45s linear infinite;
+    display: none;
   }
-  .card,
-  .card-clone {
-    position: relative;
-    left: auto;
-    top: auto;
-    display: block;
-    width: auto;
-    flex: none;
-    margin-right: 12px;
-    border-radius: 12px;
-    box-shadow:
-      0 1px 2px #1414160f,
-      0 8px 18px -10px #1414162e;
-    transform: rotate(var(--r));
-  }
-  .card img {
-    width: auto;
-    height: 170px;
-  }
-  .card-1 { --r: -2deg; }
-  .card-2 { --r: 2deg; }
-  .card-3 { --r: -1deg; }
-  .card-4 { --r: 2deg; }
-  .card-5 { --r: -2deg; }
-  .card-6 { --r: 1deg; }
   .case {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -1326,16 +1293,7 @@ html.sheet-lock {
   }
 }
 
-@keyframes strip {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .desk {
-    animation: none !important;
-  }
   *,
   *::before,
   *::after {
