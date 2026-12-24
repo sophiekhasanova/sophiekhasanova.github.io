@@ -458,7 +458,15 @@ html.leaving body {
 .card:hover {
   transform: rotate(var(--r)) scale(1.03);
 }
+.card.is-settling {
+  transition:
+    left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.25s,
+    box-shadow 0.25s;
+}
 .card.is-dragging {
+  z-index: 60 !important;
   cursor: grabbing;
   transform: rotate(0deg) scale(1.05);
   box-shadow:

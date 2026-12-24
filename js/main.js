@@ -204,18 +204,80 @@
     });
   }
 
-  // Hero: cards can be dragged around; a short tap still opens them
+  // Hero: cards can be dragged around inside the first screen;
+  // a short click still opens them
   function setupDesk(desk) {
-    var top = 10;
+    var cards = Array.prototype.slice.call(desk.querySelectorAll(".card"));
+    var text = desk.parentElement.querySelector(".hero-text");
+    var EDGE = 16; // room for the tilt and shadow
+    var GAP = 20; // space kept around the headline
 
-    desk.querySelectorAll(".card").forEach(function (card) {
+    function stack(card) {
+      cards.splice(cards.indexOf(card), 1);
+      cards.push(card);
+      cards.forEach(function (c, i) {
+        c.style.zIndex = 10 + i;
+      });
+    }
+
+    function bounds(card) {
+      return {
+        maxX: desk.clientWidth - card.offsetWidth - EDGE,
+        maxY: desk.clientHeight - card.offsetHeight - EDGE,
+      };
+    }
+
+    function place(card, x, y) {
+      card.style.left = (x / desk.clientWidth) * 100 + "%";
+      card.style.top = (y / desk.clientHeight) * 100 + "%";
+    }
+
+    // if a card was dropped on the headline, slide it to the nearest free side
+    function moveOffText(card) {
+      var d = desk.getBoundingClientRect();
+      var t = text.getBoundingClientRect();
+      var box = {
+        left: t.left - d.left - GAP,
+        right: t.right - d.left + GAP,
+        top: t.top - d.top - GAP,
+        bottom: t.bottom - d.top + GAP,
+      };
+      var x = card.offsetLeft;
+      var y = card.offsetTop;
+      var w = card.offsetWidth;
+      var h = card.offsetHeight;
+      var hit = x < box.right && x + w > box.left && y < box.bottom && y + h > box.top;
+      if (!hit) return;
+
+      var b = bounds(card);
+      var options = [
+        { x: box.left - w, y: y },
+        { x: box.right, y: y },
+        { x: x, y: box.top - h },
+        { x: x, y: box.bottom },
+      ].filter(function (o) {
+        return o.x >= EDGE && o.x <= b.maxX && o.y >= EDGE && o.y <= b.maxY;
+      });
+      if (!options.length) return;
+
+      options.sort(function (p, q) {
+        return Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y);
+      });
+      card.classList.add("is-settling");
+      place(card, options[0].x, options[0].y);
+      setTimeout(function () {
+        card.classList.remove("is-settling");
+      }, 400);
+    }
+
+    cards.forEach(function (card) {
       card.addEventListener("pointerdown", function (e) {
         if (e.button !== 0) return;
         delete card.dataset.dragged;
         var startX = e.clientX;
         var startY = e.clientY;
         var left = card.offsetLeft;
-        var topPx = card.offsetTop;
+        var top = card.offsetTop;
         var moved = false;
 
         function move(ev) {
@@ -225,14 +287,10 @@
           if (!moved) {
             moved = true;
             card.classList.add("is-dragging");
-            card.style.zIndex = ++top;
+            stack(card);
           }
-          var w = desk.clientWidth;
-          var h = desk.clientHeight;
-          var x = clamp(left + dx, -card.offsetWidth * 0.3, w - card.offsetWidth * 0.7);
-          var y = clamp(topPx + dy, -card.offsetHeight * 0.3, h - card.offsetHeight * 0.7);
-          card.style.left = (x / w) * 100 + "%";
-          card.style.top = (y / h) * 100 + "%";
+          var b = bounds(card);
+          place(card, clamp(left + dx, EDGE, b.maxX), clamp(top + dy, EDGE, b.maxY));
         }
 
         function end() {
@@ -240,7 +298,9 @@
           card.removeEventListener("pointerup", end);
           card.removeEventListener("pointercancel", end);
           card.classList.remove("is-dragging");
-          if (moved) card.dataset.dragged = "1";
+          if (!moved) return;
+          card.dataset.dragged = "1";
+          moveOffText(card);
         }
 
         card.setPointerCapture(e.pointerId);
@@ -269,9 +329,10 @@
     // layouts differ per screen size, so put cards back when it changes
     ["(max-width: 1100px)", "(max-width: 760px)"].forEach(function (query) {
       window.matchMedia(query).addEventListener("change", function () {
-        desk.querySelectorAll(".card").forEach(function (card) {
+        cards.forEach(function (card) {
           card.style.left = "";
           card.style.top = "";
+          card.style.zIndex = "";
         });
       });
     });
