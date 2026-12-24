@@ -208,7 +208,7 @@ T = {
     ),
 }
 
-VERSION = "13"
+VERSION = "14"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -481,67 +481,44 @@ def home(t, depth):
 
 def about(t, depth):
     up = "../" * depth
-    bg = "\n".join(f'<li><span class="meta">{k}</span><div><h3 class="h3">{h}</h3><p class="case-text">{d}</p></div></li>' for k, h, d in t["a_bg_rows"])
+    bg = "\n".join(f'<li><span class="meta">{k}</span><h3 class="h3">{h}</h3><p class="case-text">{d}</p></li>' for k, h, d in t["a_bg_rows"])
     cols = "\n".join(
-        f'<div><h3 class="h3">{h}</h3><p class="case-text">{d}</p><ul class="list">{"".join(f"<li>{x}</li>" for x in items)}</ul></div>'
+        f'<div class="tile"><h3 class="h3">{h}</h3><p class="case-text">{d}</p><ul class="list">{"".join(f"<li>{x}</li>" for x in items)}</ul></div>'
         for h, d, items in t["a_do_cols"])
     steps = "\n".join(f'<li><h3 class="h3">{h}</h3><p class="case-text">{d}</p></li>' for h, d in t["a_how_steps"])
-    off = "\n".join(f'<div><h3 class="h3">{h}</h3><p class="case-text">{d}</p></div>' for h, d in t["a_off_items"])
+    tools = "\n".join(f"<li>{x}</li>" for x in t["a_tools_list"].split(", "))
+    off = "\n".join(f'<div class="tile"><h3 class="h3">{h}</h3><p class="case-text">{d}</p></div>' for h, d in t["a_off_items"])
+
+    def part(title, inner):
+        return f"""<section class="section">
+<div class="wrap">
+<div class="section-head"><h2 class="h2">{title}</h2></div>
+{inner}
+</div>
+</section>
+"""
+
     return f"""<main id="content">
-<section class="hero about-hero">
+<section class="about-hero">
 <div class="wrap about-hero-inner">
-<div>
+<div class="about-hero-text">
+<p class="status"><i aria-hidden="true"></i>{t['a_status']}</p>
 <h1 class="display">{t['a_h1']}</h1>
 <p class="lead">{t['a_lead']}</p>
-<p class="status">{t['a_status']}</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="{TELEGRAM}" target="_blank" rel="noopener">{t['write_tg']}</a>
+<a class="btn btn-outline" href="../#work">{t['see_work']}</a>
+</div>
 </div>
 <img class="portrait" src="{up}assets/sophia.jpg" width="600" height="750" alt="{t['a_photo_alt']}">
 </div>
 </section>
 
-<section class="section split">
-<div class="wrap split-inner">
-<h2 class="label">{t['a_bg']}</h2>
-<ol class="rows split-body">
-{bg}
-</ol>
-</div>
-</section>
-
-<section class="section split">
-<div class="wrap split-inner">
-<h2 class="label">{t['a_do']}</h2>
-<div class="cols split-body">
-{cols}
-</div>
-</div>
-</section>
-
-<section class="section split">
-<div class="wrap split-inner">
-<h2 class="label">{t['a_how']}</h2>
-<ol class="steps split-body">
-{steps}
-</ol>
-</div>
-</section>
-
-<section class="section split">
-<div class="wrap split-inner">
-<h2 class="label">{t['a_tools']}</h2>
-<p class="lead split-body">{t['a_tools_list']}</p>
-</div>
-</section>
-
-<section class="section split">
-<div class="wrap split-inner">
-<h2 class="label">{t['a_off']}</h2>
-<div class="cols cols-2 split-body">
-{off}
-</div>
-</div>
-</section>
-
+{part(t['a_bg'], f'<ol class="rows">{chr(10)}{bg}{chr(10)}</ol>')}
+{part(t['a_do'], f'<div class="cols">{chr(10)}{cols}{chr(10)}</div>')}
+{part(t['a_how'], f'<ol class="steps">{chr(10)}{steps}{chr(10)}</ol>')}
+{part(t['a_tools'], f'<ul class="chips">{chr(10)}{tools}{chr(10)}</ul>')}
+{part(t['a_off'], f'<div class="cols cols-2">{chr(10)}{off}{chr(10)}</div>')}
 {contact(t)}
 </main>
 """
