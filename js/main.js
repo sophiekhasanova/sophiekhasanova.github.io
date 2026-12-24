@@ -212,11 +212,100 @@
     });
   }
 
+  function setupSheet(sheet) {
+    var track = sheet.querySelector(".sheet-track");
+    var slides = sheet.querySelectorAll(".sheet-slide");
+    var count = sheet.querySelector(".sheet-count");
+
+    function step() {
+      return slides.length > 1
+        ? slides[1].offsetLeft - slides[0].offsetLeft
+        : track.clientWidth;
+    }
+    function current() {
+      return Math.max(
+        0,
+        Math.min(slides.length - 1, Math.round(track.scrollLeft / step())),
+      );
+    }
+    function goTo(i, smooth) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({
+        left: i * step(),
+        behavior: smooth && !reduceMotion ? "smooth" : "auto",
+      });
+    }
+    function close() {
+      sheet.classList.remove("is-open");
+      document.documentElement.classList.remove("sheet-lock");
+      setTimeout(
+        function () {
+          sheet.close();
+        },
+        reduceMotion ? 0 : 450,
+      );
+    }
+
+    sheet.openAt = function (i) {
+      document.documentElement.classList.add("sheet-lock");
+      if (!sheet.open) sheet.showModal();
+      goTo(i, false);
+      requestAnimationFrame(function () {
+        sheet.classList.add("is-open");
+      });
+    };
+
+    track.addEventListener(
+      "scroll",
+      function () {
+        count.textContent = current() + 1 + " / " + slides.length;
+      },
+      { passive: true },
+    );
+    sheet.querySelector(".sheet-prev").addEventListener("click", function () {
+      goTo(current() - 1, true);
+    });
+    sheet.querySelector(".sheet-next").addEventListener("click", function () {
+      goTo(current() + 1, true);
+    });
+    sheet.querySelector(".sheet-close").addEventListener("click", close);
+    sheet.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      close();
+    });
+    sheet.addEventListener("click", function (e) {
+      if (e.target === sheet) close();
+    });
+    sheet.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") goTo(current() + 1, true);
+      if (e.key === "ArrowLeft") goTo(current() - 1, true);
+    });
+  }
+
+  function setupCreativePacks() {
+    document.querySelectorAll(".sheet").forEach(function (sheet) {
+      if (sheet.showModal) setupSheet(sheet);
+    });
+    document.querySelectorAll("[data-open]").forEach(function (btn) {
+      var sheet = document.getElementById(btn.dataset.open);
+      btn.addEventListener("click", function () {
+        if (sheet && sheet.openAt) sheet.openAt(Number(btn.dataset.index) || 0);
+        else
+          window.open(
+            sheet.querySelector(".pack-link").href,
+            "_blank",
+            "noopener",
+          );
+      });
+    });
+  }
+
   if (hasIO) pauseOffscreenMockups();
   if (isMobile && hasIO && !reduceMotion) revealOnScroll();
   if (isMobile && header) autoHideHeader();
   setupContactMenu();
   setupAnchorLinks();
+  setupCreativePacks();
 
   var hero = document.querySelector("[data-mode]");
   if (hero) setupModeToggle(hero);

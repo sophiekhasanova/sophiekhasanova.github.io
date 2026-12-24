@@ -1480,3 +1480,236 @@ html[lang="uk"] h2[style*="3.6vw"] {
 .wgrid .mk {
   aspect-ratio: 808/632 !important;
 }
+.pack {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px 48px;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #dadce0;
+  border-radius: 18px;
+  background: #fff;
+}
+.pack-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.pack-thumb {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eef0f2;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pack-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.pack-thumb:hover {
+  transform: translateY(-4px);
+}
+.pack-more img {
+  filter: blur(3px) brightness(0.55);
+  transform: scale(1.08);
+}
+.pack-more span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font:
+    600 22px/1 "Funnel Display",
+    "Onest",
+    sans-serif;
+}
+.pack-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.pack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 12px;
+}
+.pack-open {
+  height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid #17181c;
+  border-radius: 12px;
+  background: transparent;
+  color: #17181c;
+  font:
+    600 15px "Funnel Sans",
+    "Onest",
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.pack-open:hover {
+  background: #17181c;
+  color: #fff;
+}
+.pack-link {
+  color: inherit;
+  font-weight: 500;
+  font-size: 15px;
+  text-underline-offset: 3px;
+}
+.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  height: min(90vh, 900px);
+  max-height: none;
+  margin: 0;
+  padding: 14px 0 18px;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: #17181c;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateY(100%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --slide-w: min(82vw, calc((min(90vh, 900px) - 180px) * 0.8));
+}
+.sheet:not([open]) {
+  display: none;
+}
+.sheet.is-open {
+  transform: none;
+}
+.sheet::backdrop {
+  background: #17181c8c;
+  backdrop-filter: blur(4px);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+}
+.sheet-title {
+  font:
+    600 18px "Funnel Display",
+    "Onest",
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.sheet-count {
+  margin-right: auto;
+  color: #a5a9b2;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.sheet-close,
+.sheet-prev,
+.sheet-next {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff14;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sheet-close:hover,
+.sheet-prev:hover,
+.sheet-next:hover {
+  background: #ffffff29;
+}
+.sheet-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 0 calc(50% - var(--slide-w) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+.sheet-track::-webkit-scrollbar {
+  display: none;
+}
+.sheet-slide {
+  flex: none;
+  width: var(--slide-w);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-snap-align: center;
+}
+.sheet-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  border-radius: 12px;
+}
+.sheet-slide figcaption {
+  color: #a5a9b2;
+  font-size: 14px;
+}
+.sheet-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.sheet-nav .pack-link {
+  color: #fff;
+}
+html.sheet-lock {
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .pack {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .pack {
+    padding: 14px;
+  }
+  .pack-strip {
+    grid-template-columns: repeat(5, 42%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .pack-thumb {
+    scroll-snap-align: start;
+  }
+  .sheet {
+    height: 86vh;
+    --slide-w: min(80vw, calc((86vh - 180px) * 0.8));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .pack-thumb {
+    transition: none;
+  }
+}
