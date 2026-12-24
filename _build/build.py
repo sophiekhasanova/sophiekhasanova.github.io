@@ -72,7 +72,8 @@ T = {
         h1="I design interfaces and ad creatives, then build them into working websites.",
         status="Open to remote full-time roles and freelance",
         see_work="See my work", write_tg="Write on Telegram", view_case="View case",
-        collage_label="A few pieces of my work",
+        desk_label="A few pieces of my work. Drag them around or open one",
+        hint_mouse="Drag the cards around", hint_touch="Swipe a card sideways to move it",
         work="Work",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
@@ -151,7 +152,8 @@ T = {
         h1="Проєктую інтерфейси й рекламні креативи, а потім збираю їх у робочі сайти.",
         status="Відкрита до віддаленої роботи на повний день і фрилансу",
         see_work="Мої роботи", write_tg="Написати в Telegram", view_case="Дивитися кейс",
-        collage_label="Кілька моїх робіт",
+        desk_label="Кілька моїх робіт. Їх можна пересувати або відкрити",
+        hint_mouse="Картки можна перетягувати", hint_touch="Потягніть картку вбік, щоб пересунути",
         work="Роботи",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
@@ -217,7 +219,7 @@ T = {
     ),
 }
 
-VERSION = "17"
+VERSION = "18"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -397,17 +399,23 @@ def home(t, depth):
     p1, p2 = PACKS
     alt_of = lambda p, ad: t["alt_ad"](ad[1], ad[2], ad[3], ad[4], p["concept"])
 
-    # hero collage: two covers and three ads, laid out loosely
+    # hero desk: covers and ads scattered around the headline, draggable
     def ad_card(p, i, n):
         ad = p["ads"][i]
-        return (f'<button class="clg clg-{n}" type="button" data-open="{p["id"]}" data-index="{i}">'
-                f'<img src="{a}creatives/{p["dir"]}/{ad[0]}-sm.jpg" width="480" height="600" alt="{alt_of(p, ad)}"></button>')
-    collage = [
-        f'<a class="clg clg-1" href="{c[0]["url"]}" target="_blank" rel="noopener"><img src="{a}work/shliuz.jpg" width="808" height="632" alt="{c[0]["alt"]}" fetchpriority="high"></a>',
+        return (f'<button class="card card-{n} card-ad" type="button" data-open="{p["id"]}" data-index="{i}">'
+                f'<img src="{a}creatives/{p["dir"]}/{ad[0]}-sm.jpg" width="480" height="600" alt="{alt_of(p, ad)}" draggable="false"></button>')
+
+    def cover_card(x, img, n, extra=""):
+        return (f'<a class="card card-{n}" href="{x["url"]}" target="_blank" rel="noopener" draggable="false">'
+                f'<img src="{a}work/{img}" width="808" height="632" alt="{x["alt"]}" draggable="false"{extra}></a>')
+
+    desk = [
+        cover_card(c[0], "shliuz.jpg", 1, ' fetchpriority="high"'),
         ad_card(p1, 0, 2),
-        ad_card(p2, 1, 3),
-        f'<a class="clg clg-4" href="{c[1]["url"]}" target="_blank" rel="noopener"><img src="{a}work/archive-001.jpg" width="808" height="632" alt="{c[1]["alt"]}"></a>',
-        ad_card(p1, 6, 5),
+        cover_card(c[1], "archive-001.jpg", 3),
+        ad_card(p1, 6, 4),
+        ad_card(p2, 1, 5),
+        ad_card(p2, 7, 6),
     ]
 
     def case(x):
@@ -441,18 +449,17 @@ def home(t, depth):
 
     return f"""<main id="content">
 <section class="hero">
-<div class="wrap hero-inner">
-<div class="hero-text">
+<div class="desk" role="group" aria-label="{t['desk_label']}">
+{chr(10).join(desk)}
+</div>
+<div class="wrap hero-text">
 <p class="status"><i aria-hidden="true"></i>{t['status']}</p>
 <h1 class="display">{t['h1']}</h1>
 <div class="hero-actions">
 <a class="btn btn-primary" href="#work">{t['see_work']}</a>
 <a class="btn btn-outline" href="{TELEGRAM}" target="_blank" rel="noopener">{t['write_tg']}</a>
 </div>
-</div>
-<div class="collage" aria-label="{t['collage_label']}">
-{chr(10).join(collage)}
-</div>
+<p class="desk-hint" aria-hidden="true"><span class="hint-mouse">{t['hint_mouse']}</span><span class="hint-touch">{t['hint_touch']}</span></p>
 </div>
 </section>
 

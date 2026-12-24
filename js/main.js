@@ -204,6 +204,83 @@
     });
   }
 
+  // Hero: cards can be dragged around; a short tap still opens them
+  function setupDesk(desk) {
+    var top = 10;
+
+    desk.querySelectorAll(".card").forEach(function (card) {
+      card.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0) return;
+        delete card.dataset.dragged;
+        var startX = e.clientX;
+        var startY = e.clientY;
+        var left = card.offsetLeft;
+        var topPx = card.offsetTop;
+        var moved = false;
+
+        function move(ev) {
+          var dx = ev.clientX - startX;
+          var dy = ev.clientY - startY;
+          if (!moved && Math.hypot(dx, dy) < 6) return;
+          if (!moved) {
+            moved = true;
+            card.classList.add("is-dragging");
+            card.style.zIndex = ++top;
+          }
+          var w = desk.clientWidth;
+          var h = desk.clientHeight;
+          var x = clamp(left + dx, -card.offsetWidth * 0.3, w - card.offsetWidth * 0.7);
+          var y = clamp(topPx + dy, -card.offsetHeight * 0.3, h - card.offsetHeight * 0.7);
+          card.style.left = (x / w) * 100 + "%";
+          card.style.top = (y / h) * 100 + "%";
+        }
+
+        function end() {
+          card.removeEventListener("pointermove", move);
+          card.removeEventListener("pointerup", end);
+          card.removeEventListener("pointercancel", end);
+          card.classList.remove("is-dragging");
+          if (moved) card.dataset.dragged = "1";
+        }
+
+        card.setPointerCapture(e.pointerId);
+        card.addEventListener("pointermove", move);
+        card.addEventListener("pointerup", end);
+        card.addEventListener("pointercancel", end);
+      });
+
+      card.addEventListener("dragstart", function (e) {
+        e.preventDefault();
+      });
+
+      // after a drag, swallow the click so the card doesn't open
+      card.addEventListener(
+        "click",
+        function (e) {
+          if (!card.dataset.dragged) return;
+          delete card.dataset.dragged;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        },
+        true,
+      );
+    });
+
+    // layouts differ per screen size, so put cards back when it changes
+    ["(max-width: 1100px)", "(max-width: 760px)"].forEach(function (query) {
+      window.matchMedia(query).addEventListener("change", function () {
+        desk.querySelectorAll(".card").forEach(function (card) {
+          card.style.left = "";
+          card.style.top = "";
+        });
+      });
+    });
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
   function setupCreativePacks() {
     document.querySelectorAll(".sheet").forEach(function (sheet) {
       if (sheet.showModal) setupSheet(sheet);
@@ -239,6 +316,9 @@
   if (isMobile && header) autoHideHeader();
   setupContactMenu();
   setupAnchorLinks();
+
+  var desk = document.querySelector(".desk");
+  if (desk) setupDesk(desk);
   setupCreativePacks();
 
   var langLink = document.querySelector(".lang");

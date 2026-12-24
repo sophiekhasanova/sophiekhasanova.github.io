@@ -239,6 +239,7 @@ ol {
 .nav a {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   min-height: 44px;
   text-decoration: none;
 }
@@ -349,15 +350,30 @@ html.leaving body {
   color: var(--muted);
 }
 
-/* hero */
+/* hero: a desk of draggable cards around the headline */
 .hero {
-  padding: 56px 0 40px;
-}
-.hero-inner {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 48px;
-  align-items: center;
+  place-items: center;
+  height: clamp(600px, 52vw, 760px);
+  overflow: hidden;
+}
+.desk {
+  position: absolute;
+  inset: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.hero-text {
+  position: relative;
+  z-index: 50;
+  max-width: 700px;
+  text-align: center;
+  pointer-events: none;
+}
+.hero-text a,
+.hero-text button {
+  pointer-events: auto;
 }
 .status {
   display: flex;
@@ -365,6 +381,9 @@ html.leaving body {
   gap: 10px;
   font-size: 15px;
   color: var(--muted);
+}
+.hero-text .status {
+  justify-content: center;
 }
 .status i {
   flex: none;
@@ -375,90 +394,80 @@ html.leaving body {
   background: var(--accent);
 }
 .hero-text .display {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 28px;
+}
+.hero-text .hero-actions {
+  justify-content: center;
+}
+.desk-hint {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #77787e;
+}
+.hint-touch {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .hint-mouse {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
 }
 
-.collage {
-  position: relative;
-  height: 600px;
-}
-.clg {
+.card {
   position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
   display: block;
   padding: 0;
   border: 0;
   border-radius: 14px;
-  background: none;
-  box-shadow: 0 18px 40px -12px #14141633;
-  cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: var(--surface);
+  box-shadow: 0 16px 36px -14px #14141647;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  transform: rotate(var(--r));
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s;
 }
-.clg img {
+.card img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 808 / 632;
   object-fit: cover;
   border-radius: inherit;
+  pointer-events: none;
 }
-.clg:hover,
-.clg:focus-visible {
-  z-index: 5;
-}
-.clg-1 {
-  left: 6%;
-  top: 6%;
-  width: 52%;
-  aspect-ratio: 808 / 632;
-  transform: rotate(-4deg);
-}
-.clg-2 {
-  right: 4%;
-  top: 0;
-  width: 26%;
+.card-ad img {
   aspect-ratio: 4 / 5;
-  transform: rotate(5deg);
 }
-.clg-3 {
-  left: 0;
-  top: 56%;
-  width: 28%;
-  aspect-ratio: 4 / 5;
-  transform: rotate(3deg);
+.card:hover {
+  transform: rotate(var(--r)) scale(1.03);
 }
-.clg-4 {
-  left: 30%;
-  top: 50%;
-  width: 46%;
-  aspect-ratio: 808 / 632;
-  transform: rotate(-2deg);
+.card.is-dragging {
+  cursor: grabbing;
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 30px 60px -18px #14141666;
 }
-.clg-5 {
-  right: 0;
-  top: 46%;
-  width: 24%;
-  aspect-ratio: 4 / 5;
-  transform: rotate(7deg);
-}
-.clg-1:hover {
-  transform: rotate(-4deg) translateY(-8px);
-}
-.clg-2:hover {
-  transform: rotate(5deg) translateY(-8px);
-}
-.clg-3:hover {
-  transform: rotate(3deg) translateY(-8px);
-}
-.clg-4:hover {
-  transform: rotate(-2deg) translateY(-8px);
-}
-.clg-5:hover {
-  transform: rotate(7deg) translateY(-8px);
-}
+.card-1 { --x: 3%; --y: 9%; --w: 21%; --r: -6deg; }
+.card-2 { --x: 15%; --y: 63%; --w: 11%; --r: 4deg; }
+.card-3 { --x: 76%; --y: 5%; --w: 20%; --r: 5deg; }
+.card-4 { --x: 73%; --y: 60%; --w: 11.5%; --r: -3deg; }
+.card-5 { --x: 3%; --y: 52%; --w: 10.5%; --r: 5deg; }
+.card-6 { --x: 87%; --y: 47%; --w: 10%; --r: -7deg; }
 
 /* sections */
 .section {
@@ -1035,13 +1044,26 @@ html.sheet-lock {
     --gutter: 40px;
     --space: 96px;
   }
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr);
+  /* text on top, the desk below it */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding-top: 48px;
   }
-  .collage {
-    height: 520px;
-    max-width: 760px;
+  .desk {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: 460px;
+    margin-top: 8px;
   }
+  .card-1 { --x: 4%; --y: 6%; --w: 34%; --r: -5deg; }
+  .card-2 { --x: 42%; --y: 2%; --w: 17%; --r: 5deg; }
+  .card-3 { --x: 58%; --y: 38%; --w: 36%; --r: -2deg; }
+  .card-4 { --x: 6%; --y: 56%; --w: 17%; --r: 4deg; }
+  .card-5 { --x: 27%; --y: 50%; --w: 16%; --r: -4deg; }
+  .card-6 { --x: 79%; --y: 3%; --w: 15%; --r: 7deg; }
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1097,41 +1119,30 @@ html.sheet-lock {
   .hero {
     padding-top: 32px;
   }
-  .hero-inner {
-    gap: 32px;
+  .hero-text {
+    text-align: left;
+  }
+  .hero-text .status,
+  .hero-text .hero-actions {
+    justify-content: flex-start;
   }
   .hero-actions .btn {
     flex: 1 1 auto;
   }
-  /* collage becomes a swipeable row of tilted cards */
-  .collage {
-    display: flex;
-    gap: 14px;
-    height: auto;
-    margin: 0 calc(var(--gutter) * -1);
-    padding: 20px var(--gutter) 40px;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .desk {
+    height: 330px;
+    margin-top: 4px;
   }
-  .hero {
-    padding-bottom: 0;
+  .card {
+    border-radius: 12px;
   }
-  .hero + .section {
-    padding-top: 32px;
-  }
-  .collage::-webkit-scrollbar {
+  .card-1 { --x: 3%; --y: 4%; --w: 54%; --r: -5deg; }
+  .card-2 { --x: 63%; --y: 1%; --w: 30%; --r: 5deg; }
+  .card-3 { --x: 41%; --y: 48%; --w: 54%; --r: -2deg; }
+  .card-4 { --x: 6%; --y: 52%; --w: 29%; --r: 4deg; }
+  .card-5,
+  .card-6 {
     display: none;
-  }
-  .clg {
-    position: relative;
-    inset: auto;
-    flex: none;
-    width: 150px;
-    box-shadow: 0 10px 22px -10px #14141640;
-  }
-  .clg-1,
-  .clg-4 {
-    width: 240px;
   }
   .case {
     grid-template-columns: minmax(0, 1fr);
@@ -1281,6 +1292,12 @@ html.sheet-lock {
   }
   .hcta {
     padding: 0 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hcta {
+    display: none;
   }
 }
 
