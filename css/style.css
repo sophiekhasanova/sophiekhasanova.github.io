@@ -225,6 +225,9 @@ ol {
   transform: translateY(-100%);
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-right: auto;
   font-weight: 600;
   text-decoration: none;
@@ -581,6 +584,9 @@ html.leaving body {
   flex-direction: column;
 }
 .more li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   font-weight: 500;
   text-underline-offset: 4px;
 }
@@ -879,6 +885,9 @@ html.sheet-lock {
   gap: 12px;
 }
 .contact-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 500;
   text-underline-offset: 4px;
 }
@@ -1071,12 +1080,35 @@ html.sheet-lock {
   body {
     font-size: 16px;
   }
-  .hdr {
-    height: 64px;
-    gap: 12px;
+  html {
+    scroll-padding-top: 112px;
   }
+  .hdr {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 0 10px;
+    padding-top: 10px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  /* nav moves to its own row under the name */
   .nav {
+    order: 5;
+    flex: 0 0 calc(100% + var(--gutter) * 2);
+    gap: 22px;
+    margin: 2px calc(var(--gutter) * -1) 0;
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .nav::-webkit-scrollbar {
     display: none;
+  }
+  .display {
+    font-size: 30px;
   }
   .hero {
     padding-top: 32px;
@@ -1119,7 +1151,42 @@ html.sheet-lock {
     grid-column: auto;
   }
   .line-item {
-    flex-basis: 140px;
+    flex-basis: 132px;
+  }
+  .pack {
+    padding-top: 28px;
+  }
+  .pack-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+  }
+  .pack-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .collage {
+    padding-bottom: 8px;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .case {
+    padding: 20px 0 24px;
+  }
+  .case-body {
+    gap: 8px;
+  }
+  .more {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .more ul {
+    flex-direction: column;
+    gap: 6px;
   }
   .duo,
   .cols,
@@ -1134,8 +1201,44 @@ html.sheet-lock {
     flex-direction: column;
   }
   .game img {
-    width: 100%;
+    width: 140px;
     flex-basis: auto;
+  }
+  .about-short-inner img {
+    width: 120px !important;
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+  .about-text {
+    font-size: 19px;
+  }
+  .contact-links,
+  .contact-links .btn-primary {
+    width: 100%;
+  }
+  .contact-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .contact-mail {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .footer {
+    padding-top: 56px;
+  }
+  .footer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .sheet {
+    --slide-w: min(78vw, calc((min(88vh, 900px) - 170px) * 0.8));
+    height: min(88vh, 900px);
+  }
+  .portrait {
+    width: 100%;
+    max-width: 320px;
   }
   .about-short-inner,
   .about-hero-inner,
@@ -1144,7 +1247,6 @@ html.sheet-lock {
   }
   .about-short-inner img {
     grid-column: auto;
-    width: 60%;
   }
   .about-short-inner > div,
   .about-hero-inner > div,
@@ -1152,9 +1254,6 @@ html.sheet-lock {
   .split-inner > .label,
   .split-body {
     grid-column: auto;
-  }
-  .portrait {
-    width: 70%;
   }
   .rows li {
     grid-template-columns: minmax(0, 1fr);
