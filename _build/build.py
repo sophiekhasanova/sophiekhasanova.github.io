@@ -3,6 +3,7 @@
 
 Run: python3 _build/build.py
 """
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,11 +47,11 @@ THREADS = "https://www.threads.com/@kedrinaaa"
 DOU = "https://dou.ua/forums/topic/62926/"
 
 PACKS = [
-    dict(id="pack-brands", dir="brands", title="12 Brands, One Idea Each", ads=ADS, show=[0, 1, 2, 9], concept=True,
+    dict(id="pack-brands", dir="brands", title="12 Brands, One Idea Each", ads=ADS, concept=True,
          url="https://www.behance.net/gallery/260398485/12-Brands-One-Idea-Each-Ad-Creatives",
          text={"en": "Twelve brands, one visual idea each: every product turned into a single image that tells the whole story.",
                "uk": "Дванадцять брендів — по одній візуальній ідеї на кожен: продукт, перетворений на один образ, який розповідає всю історію."}),
-    dict(id="pack-styles", dir="styles", title="12 Ads, 12 Styles", ads=STYLES, show=[2, 1, 4, 7], concept=False,
+    dict(id="pack-styles", dir="styles", title="12 Ads, 12 Styles", ads=STYLES, concept=False,
          url="https://www.behance.net/gallery/260401781/12-Ads-12-Styles-Ad-Creatives-Art-Direction",
          text={"en": "Twelve brands, each in its own art direction: from a dental clinic to a sneaker drop.",
                "uk": "Дванадцять брендів, кожен у власному арт-дирекшні: від стоматології до дропу кросівок."}),
@@ -59,9 +60,13 @@ PACKS = [
 T = {
     "en": dict(
         lang="en", other="uk", prefix="", name="Sophia Khasanova",
-        title="Sophia Khasanova, product and UI/UX designer",
-        about_title="About Sophia Khasanova, product and UI/UX designer",
-        desc="Sophia Khasanova, product and UI/UX designer from Ukraine. Interfaces, design to code with Claude Code, and ad creatives. Open to remote roles and freelance.",
+        locale="en_US",
+        title="Sophia Khasanova | Product and UI/UX Designer Portfolio",
+        about_title="About Sophia Khasanova | Product and UI/UX Designer",
+        desc="Portfolio of Sophia Khasanova, product and UI/UX designer from Kyiv: web and mobile interfaces, landing pages and ad creatives. Open to remote roles.",
+        about_desc="Sophia Khasanova designs web and mobile interfaces in Figma and builds them into working sites. Background, skills, process and tools.",
+        og_alt="Sophia Khasanova portfolio: headline and covers of her work",
+        job="Product and UI/UX Designer",
         skip="Skip to content", nav=["Work", "Creatives", "Writing", "About"], say_hi="Say hi",
         switch_label="Українська версія",
         h1="I design interfaces and ad creatives, then build them into working websites.",
@@ -134,9 +139,13 @@ T = {
     ),
     "uk": dict(
         lang="uk", other="en", prefix="../", name="Софія Хасанова",
-        title="Софія Хасанова — продуктова та UI/UX-дизайнерка",
-        about_title="Про Софію Хасанову — продуктову та UI/UX-дизайнерку",
-        desc="Софія Хасанова — продуктова та UI/UX-дизайнерка з України. Інтерфейси, дизайн у код із Claude Code і рекламні креативи. Відкрита до віддаленої роботи та фрилансу.",
+        locale="uk_UA",
+        title="Софія Хасанова | Портфоліо продуктової та UI/UX-дизайнерки",
+        about_title="Про Софію Хасанову | Продуктова та UI/UX-дизайнерка",
+        desc="Портфоліо Софії Хасанової, продуктової та UI/UX-дизайнерки з Києва: веб- і мобільні інтерфейси, лендинги та рекламні креативи. Відкрита до віддаленої роботи.",
+        about_desc="Софія Хасанова проєктує веб- і мобільні інтерфейси у Figma та збирає з них робочі сайти. Досвід, навички, процес та інструменти.",
+        og_alt="Портфоліо Софії Хасанової: заголовок і обкладинки робіт",
+        job="Продуктова та UI/UX-дизайнерка",
         skip="Перейти до змісту", nav=["Роботи", "Креативи", "Статті", "Про мене"], say_hi="Написати",
         switch_label="English version",
         h1="Проєктую інтерфейси й рекламні креативи, а потім збираю їх у робочі сайти.",
@@ -208,7 +217,7 @@ T = {
     ),
 }
 
-VERSION = "14"
+VERSION = "15"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -223,32 +232,63 @@ ICON_L = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="cu
 ICON_R = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>'
 
 
+def person(t):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": t["name"],
+        "jobTitle": t["job"],
+        "url": SITE,
+        "image": SITE + "assets/sophia.jpg",
+        "email": "mailto:" + EMAIL,
+        "address": {"@type": "PostalAddress", "addressLocality": "Kyiv", "addressCountry": "UA"},
+        "knowsAbout": ["UI/UX design", "Product design", "Web design", "Landing pages", "Ad creatives", "Figma"],
+        "sameAs": [LINKEDIN, BEHANCE, INSTAGRAM, THREADS, TELEGRAM],
+    }
+    return json.dumps(data, ensure_ascii=False)
+
+
 def head(t, page, depth):
     up = "../" * depth
     path = "" if page == "home" else "about/"
     here = SITE + ("" if t["lang"] == "en" else "ua/") + path
     en_url, uk_url = SITE + path, SITE + "ua/" + path
     title = t["title"] if page == "home" else t["about_title"]
+    desc = t["desc"] if page == "home" else t["about_desc"]
+    other_locale = "uk_UA" if t["lang"] == "en" else "en_US"
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{t['desc']}">
+<meta name="description" content="{desc}">
+<meta name="author" content="{t['name']}">
 <link rel="canonical" href="{here}">
 <link rel="alternate" hreflang="en" href="{en_url}">
 <link rel="alternate" hreflang="uk" href="{uk_url}">
-<meta property="og:type" content="website">
+<link rel="alternate" hreflang="x-default" href="{en_url}">
+<meta property="og:type" content="{'website' if page == 'home' else 'profile'}">
+<meta property="og:site_name" content="{t['name']}">
+<meta property="og:locale" content="{t['locale']}">
+<meta property="og:locale:alternate" content="{other_locale}">
 <meta property="og:title" content="{title}">
-<meta property="og:description" content="{t['desc']}">
+<meta property="og:description" content="{desc}">
 <meta property="og:url" content="{here}">
 <meta property="og:image" content="{SITE}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{t['og_alt']}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}assets/og.png">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}css/style.css?v={VERSION}">
+<script type="application/ld+json">{person(t)}</script>
 </head>
 <body>
 <a class="skip-link" href="#content">{t['skip']}</a>
@@ -363,7 +403,7 @@ def home(t, depth):
         return (f'<button class="clg clg-{n}" type="button" data-open="{p["id"]}" data-index="{i}">'
                 f'<img src="{a}creatives/{p["dir"]}/{ad[0]}-sm.jpg" width="480" height="600" alt="{alt_of(p, ad)}"></button>')
     collage = [
-        f'<a class="clg clg-1" href="{c[0]["url"]}" target="_blank" rel="noopener"><img src="{a}work/shliuz.jpg" width="808" height="632" alt="{c[0]["alt"]}"></a>',
+        f'<a class="clg clg-1" href="{c[0]["url"]}" target="_blank" rel="noopener"><img src="{a}work/shliuz.jpg" width="808" height="632" alt="{c[0]["alt"]}" fetchpriority="high"></a>',
         ad_card(p1, 0, 2),
         ad_card(p2, 1, 3),
         f'<a class="clg clg-4" href="{c[1]["url"]}" target="_blank" rel="noopener"><img src="{a}work/archive-001.jpg" width="808" height="632" alt="{c[1]["alt"]}"></a>',
@@ -444,7 +484,7 @@ def home(t, depth):
 <section class="section">
 <div class="wrap duo">
 <article id="writing" class="tile">
-<p class="label">{t['writing']}</p>
+<h2 class="label">{t['writing']}</h2>
 <h3 class="h3"><a href="{DOU}" target="_blank" rel="noopener">{t['article_title']}</a></h3>
 <p class="case-text">{t['article_text']}</p>
 <p class="meta">{t['article_meta']}</p>
@@ -453,7 +493,7 @@ def home(t, depth):
 <article class="tile game">
 <img src="{a}day-or-night.png" width="760" height="760" alt="{t['game_alt']}" loading="lazy" decoding="async">
 <div>
-<p class="label">{t['building']}</p>
+<h2 class="label">{t['building']}</h2>
 <h3 class="h3">Day or Night</h3>
 <p class="game-tag">{t['game_tagline']}</p>
 <p class="case-text">{t['game_text']}</p>
@@ -524,6 +564,42 @@ def about(t, depth):
 """
 
 
+def extras():
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    urls = []
+    for path in ["", "about/"]:
+        for loc in [SITE + path, SITE + "ua/" + path]:
+            urls.append(f"""<url>
+<loc>{loc}</loc>
+<xhtml:link rel="alternate" hreflang="en" href="{SITE + path}"/>
+<xhtml:link rel="alternate" hreflang="uk" href="{SITE + 'ua/' + path}"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="{SITE + path}"/>
+</url>""")
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
+    (ROOT / "404.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Sophia Khasanova</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v={VERSION}">
+</head>
+<body>
+<main class="wrap notfound">
+<p class="status"><i aria-hidden="true"></i>404</p>
+<h1 class="display">This page doesn’t exist. The rest of the site does.</h1>
+<a class="btn btn-primary" href="/">Go to the home page</a>
+</main>
+</body>
+</html>
+""", encoding="utf-8")
+
+
 def build():
     for lang, base in [("en", ROOT), ("uk", ROOT / "ua")]:
         t = T[lang]
@@ -537,6 +613,7 @@ def build():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(html, encoding="utf-8")
             print("wrote", path.relative_to(ROOT))
+    extras()
 
 
 if __name__ == "__main__":
