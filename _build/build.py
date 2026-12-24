@@ -115,7 +115,7 @@ T = {
         # about page
         a_h1="Hi, I’m Sophia,<br>a product designer.",
         a_lead="I love turning ideas into things people can actually use. My main focus is UI/UX and product design, but I also enjoy working with visuals, creative concepts and digital experiences.",
-        a_status="Open to work. Based in Ukraine, remote or freelance.",
+        a_status="Open to work. Based in Ukraine, working remotely.",
         a_photo_alt="Portrait of Sophia Khasanova",
         a_bg="My background",
         a_bg_rows=[("Education", "Marketing", "It taught me to start every project with the user and the business goal."),
@@ -135,7 +135,7 @@ T = {
         a_off="Off the clock",
         a_off_items=[("Gaming", "I spend a lot of time playing games. I’m drawn to their worlds, visual styles, interfaces and storytelling."),
                      ("Game development", "I’m working on my own horror game, exploring game design, storytelling and development along the way."),
-                     ("Making Shliuz", "A survival party game I’m making with a small team: the shelter fits only half the players, and a vote decides who stays outside. I designed the game and its website and wrote all the texts."),
+                     ("Making Shliuz", "A survival party game we’re making as a team: the shelter fits only half the players, and a vote decides who stays outside."),
                      ("Creative experiments", "I enjoy trying new tools, exploring different creative ideas and making things just because I can.")],
     ),
     "uk": dict(
@@ -194,7 +194,7 @@ T = {
         top="Нагору", based="Живу в Україні, працюю віддалено",
         a_h1="Привіт, я Софія,<br>продуктова дизайнерка.",
         a_lead="Люблю перетворювати ідеї на речі, якими люди справді користуються. Мій головний фокус — UI/UX і продуктовий дизайн, але я також люблю працювати з візуалом, креативними концепціями та цифровими продуктами.",
-        a_status="Відкрита до пропозицій. Живу в Україні, працюю віддалено або на фрилансі.",
+        a_status="Відкрита до пропозицій. Живу в Україні, працюю віддалено.",
         a_photo_alt="Портрет Софії Хасанової",
         a_bg="Мій шлях",
         a_bg_rows=[("Освіта", "Маркетинг", "Навчив мене починати кожен проєкт із користувача й цілі бізнесу."),
@@ -214,7 +214,7 @@ T = {
         a_off="Поза роботою",
         a_off_items=[("Ігри", "Багато граю. Мене завжди тягне до ігрових світів, візуального стилю, інтерфейсів і сторітелінгу."),
                      ("Розробка ігор", "Роблю власну хорор-гру й паралельно розбираюся в геймдизайні, сторітелінгу та розробці."),
-                     ("Розробка «Шлюзу»", "Разом із командою роблю паті-гру про виживання: у сховище вміщається лише половина гравців, а хто лишиться зовні, вирішує голосування. Я задизайнила гру й сайт і написала всі тексти."),
+                     ("Розробка «Шлюзу»", "Робимо командою паті-гру про виживання: у сховище вміщається лише половина гравців, а хто лишиться зовні, вирішує голосування."),
                      ("Креативні експерименти", "Люблю пробувати нові інструменти, гратися з різними ідеями й робити щось просто тому, що можу.")],
     ),
 }
