@@ -1187,19 +1187,6 @@ section[id] {
     transform: none !important;
   }
 }
-.bst {
-  display: flex;
-  gap: 14px;
-  color: #8a8e96;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-}
-.bst span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
 .mk.off * {
   animation-play-state: paused !important;
 }
@@ -1477,8 +1464,15 @@ html[lang="uk"] h2[style*="3.6vw"] {
   aspect-ratio: 808/632;
   object-fit: cover;
 }
-.wgrid .mk {
+@media (min-width: 1101px) {
+  .wgrid .mk {
+    aspect-ratio: 808/632 !important;
+  }
+}
+.wgrid .cover {
   aspect-ratio: 808/632 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
 }
 .pack {
   display: grid;
@@ -1564,6 +1558,9 @@ html[lang="uk"] h2[style*="3.6vw"] {
   color: #fff;
 }
 .pack-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: inherit;
   font-weight: 500;
   font-size: 15px;
@@ -1717,4 +1714,46 @@ html.sheet-lock {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #17181c;
+  color: #fff;
+  font:
+    600 15px "Funnel Sans",
+    "Onest",
+    sans-serif;
+  text-decoration: none;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.concept-note {
+  margin: 12px 0 0;
+  color: #5e626b;
+  font-size: 13px;
+}
+.main-nav a {
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .main-nav a[href$="#writing"] {
+    display: none;
+  }
+  .hdr nav {
+    gap: 18px !important;
+  }
+}
+@media (max-width: 370px) {
+  .hdr nav {
+    gap: 14px !important;
+    font-size: 14px !important;
+  }
 }
