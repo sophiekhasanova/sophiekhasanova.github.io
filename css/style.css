@@ -408,7 +408,7 @@ html.leaving body {
 .desk-hint {
   margin-top: 20px;
   font-size: 14px;
-  color: #77787e;
+  color: var(--muted);
 }
 
 /* on touch screens and smaller layouts the cards are just a backdrop */

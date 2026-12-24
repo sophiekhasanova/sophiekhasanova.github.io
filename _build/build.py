@@ -4,6 +4,7 @@
 Run: python3 _build/build.py
 """
 import json
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,14 +48,14 @@ THREADS = "https://www.threads.com/@kedrinaaa"
 DOU = "https://dou.ua/forums/topic/62926/"
 
 PACKS = [
-    dict(id="pack-brands", dir="brands", title="12 Brands, One Idea Each", ads=ADS, concept=True,
+    dict(id="pack-brands", dir="brands", title={"en": "12 brands, one idea each", "uk": "12 брендів, по ідеї на кожен"}, ads=ADS, concept=True,
          url="https://www.behance.net/gallery/260398485/12-Brands-One-Idea-Each-Ad-Creatives",
          text={"en": "Twelve brands, one visual idea each: every product turned into a single image that tells the whole story.",
                "uk": "Дванадцять брендів — по одній візуальній ідеї на кожен: продукт, перетворений на один образ, який розповідає всю історію."}),
-    dict(id="pack-styles", dir="styles", title="12 Ads, 12 Styles", ads=STYLES, concept=False,
+    dict(id="pack-styles", dir="styles", title={"en": "12 ads, 12 styles", "uk": "12 креативів, 12 стилів"}, ads=STYLES, concept=False,
          url="https://www.behance.net/gallery/260401781/12-Ads-12-Styles-Ad-Creatives-Art-Direction",
          text={"en": "Twelve brands, each in its own art direction: from a dental clinic to a sneaker drop.",
-               "uk": "Дванадцять брендів, кожен у власному арт-дирекшні: від стоматології до дропу кросівок."}),
+               "uk": "Дванадцять брендів, кожен у власній арт-дирекції: від стоматологічної клініки до релізу кросівок."}),
 ]
 
 T = {
@@ -74,6 +75,7 @@ T = {
         see_work="See my work", write_tg="Write on Telegram", view_case="View case",
         desk_label="A few pieces of my work. Drag them around or open one",
         hint="Drag the cards around",
+        energy_week="Energy this week", energy_unit="kWh", energy_days=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         work="Work",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
@@ -91,13 +93,13 @@ T = {
         ],
         more_title="More on Behance",
         creatives="Ad creatives",
-        concept_note="Some of the ads are concept work and were not commissioned by the brands.", on_behance="Behance", open_pack="Open {} on Behance",
+        concept_note="Some of the ads are concept work and were not commissioned by the brands.", on_behance="Behance", open_pack="Open “{}” on Behance",
         close="Close", prev="Previous", next="Next",
         alt_ad=lambda b, en, uk, q, c: f"{b} {'concept ' if c else ''}ad: {en}. {q}",
         writing="Writing",
         article_title="Navigator without GPS: how to design an interface when geolocation lies",
         article_meta="DOU, October 2026, in Ukrainian",
-        article_text="LOST is a free navigator for drivers in Ukraine, where GPS often jumps or drops out. I break down how its interface keeps people on route anyway.",
+        article_text="LOST is a free navigator for drivers in Ukraine, where GPS often jumps or drops out. I break down how its interface keeps drivers on track anyway.",
         read="Read on DOU",
         building="Currently building",
         game_tagline="Her father became content. His killer became a legend. Now he’s come for her.",
@@ -154,6 +156,7 @@ T = {
         see_work="Мої роботи", write_tg="Написати в Telegram", view_case="Дивитися кейс",
         desk_label="Кілька моїх робіт. Їх можна пересувати або відкрити",
         hint="Картки можна перетягувати",
+        energy_week="Енергія за тиждень", energy_unit="кВт·год", energy_days=["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"],
         work="Роботи",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
@@ -171,7 +174,7 @@ T = {
         ],
         more_title="Ще на Behance",
         creatives="Рекламні креативи",
-        concept_note="Частина креативів — концепти, вони не створювалися на замовлення брендів.", on_behance="Behance", open_pack="Відкрити {} на Behance",
+        concept_note="Частина креативів — концепти, вони не створювалися на замовлення брендів.", on_behance="Behance", open_pack="Відкрити «{}» на Behance",
         close="Закрити", prev="Попередній", next="Наступний",
         alt_ad=lambda b, en, uk, q, c: f"{'Концепт-реклама' if c else 'Реклама'} {b}: {uk}. {q}",
         writing="Статті",
@@ -219,13 +222,13 @@ T = {
     ),
 }
 
-VERSION = "23"
+VERSION = "24"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
-<div class="energy-head"><span><small>Energy this week</small><b>126 kWh</b></span><em>−12%</em></div>
+<div class="energy-head"><span><small>{week}</small><b>126 {unit}</b></span><em>−12%</em></div>
 <div class="energy-bars"><i style="height:45%"></i><i style="height:68%"></i><i style="height:52%"></i><i class="on" style="height:92%"></i><i style="height:60%"></i><i style="height:76%"></i><i style="height:40%"></i></div>
-<div class="energy-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div class="energy-days">{days}</div>
 </div>
 </div>"""
 
@@ -377,7 +380,7 @@ def sheet(t, p, up):
         for a in ads)
     return f"""<dialog class="sheet" id="{p['id']}" aria-labelledby="{p['id']}-title">
 <div class="sheet-head">
-<span class="sheet-title" id="{p['id']}-title">{p['title']}</span>
+<span class="sheet-title" id="{p['id']}-title">{p['title'][t['lang']]}</span>
 <span class="sheet-count" aria-live="polite">1 / {len(ads)}</span>
 <button class="sheet-btn sheet-close" type="button" aria-label="{t['close']}">{ICON_X}</button>
 </div>
@@ -386,7 +389,7 @@ def sheet(t, p, up):
 </div>
 <div class="sheet-nav">
 <button class="sheet-btn sheet-prev" type="button" aria-label="{t['prev']}">{ICON_L}</button>
-<a class="sheet-link" href="{p['url']}" target="_blank" rel="noopener" aria-label="{t['open_pack'].format(p['title'])}">{t['on_behance']}</a>
+<a class="sheet-link" href="{p['url']}" target="_blank" rel="noopener" aria-label="{t['open_pack'].format(p['title'][t['lang']])}">{t['on_behance']}</a>
 <button class="sheet-btn sheet-next" type="button" aria-label="{t['next']}">{ICON_R}</button>
 </div>
 </dialog>"""
@@ -420,7 +423,7 @@ def home(t, depth):
 
     def case(x):
         visual = (f'<img src="{a}work/{x["img"]}" width="808" height="632" alt="{x["alt"]}" loading="lazy" decoding="async">'
-                  if x["img"] else ENERGY.format(alt=x["alt"]))
+                  if x["img"] else ENERGY.format(alt=x["alt"], week=t["energy_week"], unit=t["energy_unit"], days="".join(f"<span>{d}</span>" for d in t["energy_days"])))
         return f"""<a class="case" href="{x['url']}" target="_blank" rel="noopener">
 <div class="case-visual">{visual}</div>
 <div class="case-body">
@@ -437,9 +440,9 @@ def home(t, depth):
             for i, ad in enumerate(p["ads"]))
         return f"""<div class="pack">
 <div class="pack-head">
-<h3 class="pack-title">{p['title']}</h3>
+<h3 class="pack-title">{p['title'][t['lang']]}</h3>
 <p class="pack-text">{p['text'][t['lang']]}</p>
-<a class="text-link" href="{p['url']}" target="_blank" rel="noopener" aria-label="{t['open_pack'].format(p['title'])}">{t['on_behance']}</a>
+<a class="text-link" href="{p['url']}" target="_blank" rel="noopener" aria-label="{t['open_pack'].format(p['title'][t['lang']])}">{t['on_behance']}</a>
 </div>
 <div class="line">
 {thumbs}
@@ -578,6 +581,7 @@ def extras():
         for loc in [SITE + path, SITE + "ua/" + path]:
             urls.append(f"""<url>
 <loc>{loc}</loc>
+<lastmod>{date.today().isoformat()}</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="{SITE + path}"/>
 <xhtml:link rel="alternate" hreflang="uk" href="{SITE + 'ua/' + path}"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="{SITE + path}"/>
