@@ -135,7 +135,7 @@ T = {
         a_off="Off the clock",
         a_off_items=[("Gaming", "I spend a lot of time playing games. I’m drawn to their worlds, visual styles, interfaces and storytelling."),
                      ("Game development", "I’m working on my own horror game, exploring game design, storytelling and development along the way."),
-                     ("Movies, anime & fan edits", "I love movies, series and anime. I used to make fan edits, and I still enjoy experimenting with visuals, motion and timing."),
+                     ("Making Shliuz", "A survival party game I’m making with a small team: the shelter fits only half the players, and a vote decides who stays outside. I designed the game and its website and wrote all the texts."),
                      ("Creative experiments", "I enjoy trying new tools, exploring different creative ideas and making things just because I can.")],
     ),
     "uk": dict(
@@ -214,7 +214,7 @@ T = {
         a_off="Поза роботою",
         a_off_items=[("Ігри", "Багато граю. Мене завжди тягне до ігрових світів, візуального стилю, інтерфейсів і сторітелінгу."),
                      ("Розробка ігор", "Роблю власну хорор-гру й паралельно розбираюся в геймдизайні, сторітелінгу та розробці."),
-                     ("Кіно, аніме та фан-едіти", "Люблю фільми, серіали й аніме. Колись робила фан-едіти й досі люблю експериментувати з візуалом, рухом і таймінгом."),
+                     ("Розробка «Шлюзу»", "Разом із командою роблю паті-гру про виживання: у сховище вміщається лише половина гравців, а хто лишиться зовні, вирішує голосування. Я задизайнила гру й сайт і написала всі тексти."),
                      ("Креативні експерименти", "Люблю пробувати нові інструменти, гратися з різними ідеями й робити щось просто тому, що можу.")],
     ),
 }
