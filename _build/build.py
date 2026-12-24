@@ -73,7 +73,7 @@ T = {
         status="Open to remote full-time roles and freelance",
         see_work="See my work", write_tg="Write on Telegram", view_case="View case",
         desk_label="A few pieces of my work. Drag them around or open one",
-        hint_mouse="Drag the cards around", hint_touch="Swipe a card sideways to move it",
+        hint="Drag the cards around",
         work="Work",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
@@ -153,7 +153,7 @@ T = {
         status="Відкрита до віддаленої роботи на повний день і фрилансу",
         see_work="Мої роботи", write_tg="Написати в Telegram", view_case="Дивитися кейс",
         desk_label="Кілька моїх робіт. Їх можна пересувати або відкрити",
-        hint_mouse="Картки можна перетягувати", hint_touch="Потягніть картку вбік, щоб пересунути",
+        hint="Картки можна перетягувати",
         work="Роботи",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
@@ -219,7 +219,7 @@ T = {
     ),
 }
 
-VERSION = "18"
+VERSION = "19"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -459,7 +459,7 @@ def home(t, depth):
 <a class="btn btn-primary" href="#work">{t['see_work']}</a>
 <a class="btn btn-outline" href="{TELEGRAM}" target="_blank" rel="noopener">{t['write_tg']}</a>
 </div>
-<p class="desk-hint" aria-hidden="true"><span class="hint-mouse">{t['hint_mouse']}</span><span class="hint-touch">{t['hint_touch']}</span></p>
+<p class="desk-hint" aria-hidden="true">{t['hint']}</p>
 </div>
 </section>
 
