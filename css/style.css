@@ -1713,3 +1713,8 @@ html.sheet-lock {
     transition: none;
   }
 }
+.packs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
