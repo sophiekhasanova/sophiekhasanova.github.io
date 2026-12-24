@@ -219,7 +219,7 @@ T = {
     ),
 }
 
-VERSION = "19"
+VERSION = "20"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
