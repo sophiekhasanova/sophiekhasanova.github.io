@@ -1,0 +1,573 @@
+# -*- coding: utf-8 -*-
+"""Builds the four static pages (EN/UA home and about) from one template.
+
+Run: python3 _build/build.py
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+ADS=[
+("01-tabasco","Tabasco","a drop of hot sauce as the head of a match","крапля гострого соусу замість голівки сірника","“One drop starts it.”"),
+("02-nespresso","Nespresso","a cup of coffee tucked under a linen blanket","чашка кави, вкрита лляною ковдрою","“Sunrise is whenever you press the button.”"),
+("03-barilla","Barilla","spaghetti wound into a ball of yarn with forks as knitting needles","спагеті, змотані в клубок, і виделки замість спиць","“Dinner keeps us close-knit.”"),
+("04-la-roche-posay","La Roche-Posay","an umbrella drawn in sunscreen","парасолька, намальована сонцезахисним кремом","“Carry your own shade.”"),
+("05-patagonia","Patagonia","a torn jacket mended with stitched mountains","порвана куртка, зашита стібками у формі гір","“Torn on the way up. Worn on the next.”"),
+("06-ikea","IKEA","house keys on a ring with an Allen key","ключі від дому на кільці разом із шестигранником","“The first key to your new home.”"),
+("07-duolingo","Duolingo","a pizza shaped like a speech bubble","піца у формі бульбашки з репліками","“Start with the important words.”"),
+("08-headspace","Headspace","a pillow with a 99+ notification badge","подушка з бейджем сповіщень 99+","“Clear all before sleep.”"),
+("09-figma","Figma","file names from final to NO_THIS_ONE","назви файлів від final до NO_THIS_ONE","“Or just send the link.”"),
+("10-airbnb","Airbnb","a suitcase that looks like a front door","валіза, схожа на вхідні двері","“Home is where you unpack.”"),
+("11-skillshare","Skillshare","three pencils worn down from long to short","три олівці, стерті від довгого до короткого","“Talent is mostly sharpening.”"),
+("12-uber","Uber","an orange slice cut into a steering wheel on a glass of whiskey","скибочка апельсина у формі керма на склянці віскі","“Pick one. We’ll handle the other.”"),
+]
+STYLES=[
+("01-korin","Корінь","a tooth sitting in a soft armchair","зуб, що сидить у м’якому кріслі","«Найстрашніше у нас — паркування.»"),
+("02-wolfish","Wolfish","a scruffy dog licking its lips in a torn paper bag collar","кудлатий пес облизується, на шиї порваний паперовий пакет","“Ate it in 9 seconds. Then ate the bag.”"),
+("03-sudochok","Судочок","five lunch boxes of home-style dinners","п’ять ланч-боксів із домашніми вечерями","«5 днів. 0 каструль.»"),
+("04-tidy","Tidy","app-style cards with tax progress and savings","картки в стилі застосунку з прогресом податків і заощадженнями","“Your taxes are nearly done.”"),
+("05-zalizo","Залізо","a man clapping chalk off his hands in black and white","чоловік обтрушує магнезію з рук, чорно-біле фото","«Січень мине. Сила залишиться.»"),
+("06-tuesday","Tuesday Coffee Club","a grey supermarket coffee bag next to a fresh black one","сірий пакет кави із супермаркету поруч зі свіжим чорним","“Roasted Tuesday.”"),
+("07-mavka","Мавка","a serum bottle on moss with fern and cucumber","флакон сироватки на моху з папороттю та огірком","«Склад, який легко прочитати вголос.»"),
+("08-nul-1","NUL-1","a chrome sneaker floating in the air","хромований кросівок, що ніби ширяє в повітрі","“200 pairs. Never again.”"),
+("09-naplichnyk","Наплічник","a retro illustration of a Lisbon street with a tram","ретро-ілюстрація лісабонської вулиці з трамваєм","«Понеділок почекає.»"),
+("10-threshold","Threshold","a brick house with warm lit windows at dusk","цегляний будинок із теплим світлом у вікнах у сутінках","“You already pay a mortgage. Your landlord’s.”"),
+("11-osichka","Осічка","a falling pink chart on a blue background","рожевий графік, що падає, на синьому тлі","«10 спікерів. 10 провалів.»"),
+("12-keyframe","keyframe.school","a course timeline with colored blocks","таймлайн курсу з кольоровими блоками","“Static is a phase.”"),
+]
+
+SITE = "https://sophiekhasanova.github.io/"
+EMAIL = "sophieekhasanova@gmail.com"
+TELEGRAM = "https://t.me/kalvaaani"
+LINKEDIN = "https://www.linkedin.com/in/sophiekhasanova/"
+BEHANCE = "https://www.behance.net/sophiaaaa"
+INSTAGRAM = "https://www.instagram.com/kedrinaaa/"
+THREADS = "https://www.threads.com/@kedrinaaa"
+DOU = "https://dou.ua/forums/topic/62926/"
+
+PACKS = [
+    dict(id="pack-brands", dir="brands", title="12 Brands, One Idea Each", ads=ADS, show=[0, 1, 2, 9], concept=True,
+         url="https://www.behance.net/gallery/260398485/12-Brands-One-Idea-Each-Ad-Creatives",
+         text={"en": "Twelve brands, one visual idea each: every product turned into a single image that tells the whole story.",
+               "uk": "Дванадцять брендів — по одній візуальній ідеї на кожен: продукт, перетворений на один образ, який розповідає всю історію."}),
+    dict(id="pack-styles", dir="styles", title="12 Ads, 12 Styles", ads=STYLES, show=[2, 1, 4, 7], concept=False,
+         url="https://www.behance.net/gallery/260401781/12-Ads-12-Styles-Ad-Creatives-Art-Direction",
+         text={"en": "Twelve brands, each in its own art direction: from a dental clinic to a sneaker drop.",
+               "uk": "Дванадцять брендів, кожен у власному арт-дирекшні: від стоматології до дропу кросівок."}),
+]
+
+T = {
+    "en": dict(
+        lang="en", other="uk", prefix="", name="Sophia Khasanova",
+        title="Sophia Khasanova, product and UI/UX designer",
+        about_title="About Sophia Khasanova, product and UI/UX designer",
+        desc="Sophia Khasanova, product and UI/UX designer from Ukraine. Interfaces, design to code with Claude Code, and ad creatives. Open to remote roles and freelance.",
+        skip="Skip to content", nav=["Work", "Creatives", "Writing", "About"], say_hi="Say hi",
+        switch_label="Українська версія",
+        h1="I design products,<br>and then I build them.",
+        lead="Product, UI/UX and creative designer from Ukraine. I design interfaces and ad creatives, and build them into working websites with Claude Code. Open to remote roles and freelance.",
+        strip_label="Recent work",
+        work="Work", all_behance="All projects on Behance",
+        cases=[
+            dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
+                 title='Shliuz <span lang="uk">(Шлюз)</span>', kind="Landing page, live site",
+                 text="A landing page for a survival party game where the group votes on who gets into the shelter.",
+                 alt="Shliuz landing page cover: a steel shelter door half open onto a ruined city"),
+            dict(img="archive-001.jpg", url="https://www.behance.net/gallery/258970425/ARCHIVE-001-Website-for-a-Collection-of-Rare-Objects",
+                 title="Archive 001", kind="Web design, interaction",
+                 text="A website for a collection of rare objects that reads like a museum catalogue.",
+                 alt="Archive 001 website cover: a reel-to-reel tape recorder on black under a serif title"),
+            dict(img=None, url="https://www.behance.net/gallery/240399627/Energy-Management-Platform-UIUX-Design",
+                 title="Energy Management Platform", kind="UI/UX design, web and mobile",
+                 text="Turns complex energy data into dashboards you can read at a glance.",
+                 alt="Illustration of an energy dashboard with a weekly bar chart"),
+        ],
+        more_title="More on Behance",
+        more=[("Mentora", "Mental health platform for teens", "https://www.behance.net/gallery/240917975/Mental-Health-Support-Platform-UIUX-Design"),
+              ("Knowbase", "Online learning platform", "https://www.behance.net/gallery/245199261/Online-Learning-Platform-UIUX-Design"),
+              ("AI Planning Platform", "Landing page for a daily planner", "https://www.behance.net/gallery/251711551/AI-Planning-Platform-Landing-Page")],
+        creatives="Ad creatives",
+        concept_note="Some of the ads are concept work and were not commissioned by the brands.",
+        view_all="View all 12", on_behance="Behance", open_pack="Open {} on Behance",
+        close="Close", prev="Previous", next="Next",
+        alt_ad=lambda b, en, uk, q, c: f"{b} {'concept ' if c else ''}ad: {en}. {q}",
+        writing="Writing",
+        article_title="Navigator without GPS: how to design an interface when geolocation lies",
+        article_meta="DOU, October 2026, in Ukrainian",
+        article_text="LOST is a free navigator for drivers in Ukraine, where GPS often jumps or drops out. I break down how its interface keeps people on route anyway.",
+        read="Read on DOU",
+        building="Currently building",
+        game_tagline="Her father became content. His killer became a legend. Now he’s come for her.",
+        game_text="A pixel-art psychological horror visual novel with choices, about three weeks of night shifts at The Owl bar. I draw, write and develop it myself.",
+        game_status="Coming soon",
+        game_alt="Day or Night key art: two pixel-art girls under the game title",
+        about="About",
+        about_text="My main focus is UI/UX and product design. I also make ad creatives and social media content, including for LOST, a navigator app for Ukrainian drivers. I believe good design is about how something works and what it makes people feel, not only how it looks.",
+        more_about="More about me",
+        contact_h="Let’s work together",
+        contact_text="I’m open to remote full-time roles in product, UI/UX and creative design, and to freelance projects. Tell me about your idea, and I’ll get back to you.",
+        copy="Copy", copied="Copied", telegram_line="Telegram",
+        tagline="Designs interfaces by day, writes horror stories by night.",
+        top="Back to top", based="Based in Ukraine, working remotely",
+        menu_email="Email",
+        # about page
+        a_h1="Hi, I’m Sophia,<br>a product designer.",
+        a_lead="I love turning ideas into things people can actually use. My main focus is UI/UX and product design, but I also enjoy working with visuals, creative concepts and digital experiences.",
+        a_status="Open to work. Based in Ukraine, remote or freelance.",
+        a_photo_alt="Portrait of Sophia Khasanova",
+        a_bg="My background",
+        a_bg_rows=[("Education", "Marketing", "It taught me to start every project with the user and the business goal."),
+                   ("Education", "Graphic and UI/UX design", "I studied graphic design first, then UI/UX and product design."),
+                   ("Experience", "Graphic design", "Logos, posters, business cards, social media visuals and ad creatives."),
+                   ("Now", "Product and UI/UX design", "User flows, interfaces and design systems in Figma, with working versions built in Claude Code. Plus social media content for LOST, a navigator app.")],
+        a_do="What I do",
+        a_do_cols=[("Product & UI/UX", "Clear, user-friendly interfaces for web and mobile products.", ["User flows and wireframes", "Web and mobile interfaces", "Design systems and UI kits", "Landing pages"]),
+                   ("Design to code", "I turn my Figma designs into working prototypes and websites.", ["Working prototypes with Claude Code", "Websites in Webflow and Framer", "Checking every screen before launch"]),
+                   ("Creatives & content", "Graphic design, ad creatives and social media content for brands.", ["Ad creatives for social media", "Post and Stories templates", "Content plans", "Reels edited in CapCut"])],
+        a_how="How I work",
+        a_how_steps=[("Understand", "I start with people: who they are, what they need and what gets in their way."),
+                     ("Sketch", "Quick flows and wireframes to explore ideas before polishing anything."),
+                     ("Design", "Clean interfaces and components in Figma, tested with real content."),
+                     ("Build", "A working version with Claude Code or Webflow, which I test and keep improving.")],
+        a_tools="Tools", a_tools_list="Figma, Claude Code, Webflow, Framer, CapCut, Unity",
+        a_off="Off the clock",
+        a_off_items=[("Gaming", "I spend a lot of time playing games. I’m drawn to their worlds, visual styles, interfaces and storytelling."),
+                     ("Game development", "I’m working on my own horror game, exploring game design, storytelling and development along the way."),
+                     ("Movies, anime & fan edits", "I love movies, series and anime. I used to make fan edits, and I still enjoy experimenting with visuals, motion and timing."),
+                     ("Creative experiments", "I enjoy trying new tools, exploring different creative ideas and making things just because I can.")],
+    ),
+    "uk": dict(
+        lang="uk", other="en", prefix="../", name="Софія Хасанова",
+        title="Софія Хасанова — продуктова та UI/UX-дизайнерка",
+        about_title="Про Софію Хасанову — продуктову та UI/UX-дизайнерку",
+        desc="Софія Хасанова — продуктова та UI/UX-дизайнерка з України. Інтерфейси, дизайн у код із Claude Code і рекламні креативи. Відкрита до віддаленої роботи та фрилансу.",
+        skip="Перейти до змісту", nav=["Роботи", "Креативи", "Статті", "Про мене"], say_hi="Написати",
+        switch_label="English version",
+        h1="Я проєктую продукти,<br>а потім сама їх збираю.",
+        lead="Продуктова, UI/UX- та креативна дизайнерка з України. Проєктую інтерфейси й рекламні креативи та збираю їх у робочі сайти за допомогою Claude Code. Відкрита до віддаленої роботи та фрилансу.",
+        strip_label="Останні роботи",
+        work="Роботи", all_behance="Усі проєкти на Behance",
+        cases=[
+            dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
+                 title="Шлюз", kind="Лендинг, живий сайт",
+                 text="Лендинг для гри на виживання, де компанія голосує, хто потрапить до сховища.",
+                 alt="Обкладинка лендингу «Шлюз»: напіввідчинені сталеві двері сховища, за ними зруйноване місто"),
+            dict(img="archive-001.jpg", url="https://www.behance.net/gallery/258970425/ARCHIVE-001-Website-for-a-Collection-of-Rare-Objects",
+                 title="Archive 001", kind="Вебдизайн, інтерактив",
+                 text="Сайт для колекції рідкісних речей, який гортаєш, наче музейний каталог.",
+                 alt="Обкладинка сайту Archive 001: котушковий магнітофон на чорному тлі під назвою із засічками"),
+            dict(img=None, url="https://www.behance.net/gallery/240399627/Energy-Management-Platform-UIUX-Design",
+                 title="Energy Management Platform", kind="UI/UX-дизайн, веб і мобільна версія",
+                 text="Перетворює складні дані про енергоспоживання на дашборди, зрозумілі з першого погляду.",
+                 alt="Ілюстрація енергетичного дашборду з тижневою діаграмою"),
+        ],
+        more_title="Ще на Behance",
+        more=[("Mentora", "Платформа психологічної підтримки для підлітків", "https://www.behance.net/gallery/240917975/Mental-Health-Support-Platform-UIUX-Design"),
+              ("Knowbase", "Платформа онлайн-навчання", "https://www.behance.net/gallery/245199261/Online-Learning-Platform-UIUX-Design"),
+              ("AI Planning Platform", "Лендинг планувальника дня", "https://www.behance.net/gallery/251711551/AI-Planning-Platform-Landing-Page")],
+        creatives="Рекламні креативи",
+        concept_note="Частина креативів — концепти, вони не створювалися на замовлення брендів.",
+        view_all="Переглянути всі 12", on_behance="Behance", open_pack="Відкрити {} на Behance",
+        close="Закрити", prev="Попередній", next="Наступний",
+        alt_ad=lambda b, en, uk, q, c: f"{'Концепт-реклама' if c else 'Реклама'} {b}: {uk}. {q}",
+        writing="Статті",
+        article_title="Навігатор без GPS: як проєктувати інтерфейс, коли геолокація бреше",
+        article_meta="DOU, жовтень 2026, українською",
+        article_text="LOST — безкоштовний навігатор для водіїв в Україні, де GPS часто стрибає або зникає. Розбираю, як його інтерфейс усе одно тримає людей на маршруті.",
+        read="Читати на DOU",
+        building="Зараз створюю",
+        game_tagline="Її батько став контентом. Його вбивця — легендою. Тепер він прийшов по неї.",
+        game_text="Піксельна психологічна хорор-новела з вибором — про три тижні нічних змін у барі The Owl. Малюю, пишу й розробляю її сама.",
+        game_status="Скоро",
+        game_alt="Арт гри Day or Night: дві піксельні дівчини під назвою гри",
+        about="Про мене",
+        about_text="Мій головний фокус — UI/UX і продуктовий дизайн. А ще створюю рекламні креативи й контент для соцмереж, зокрема для LOST — навігатора для українських водіїв. Я вірю, що хороший дизайн — це про те, як річ працює і що люди при цьому відчувають, а не лише про те, як вона виглядає.",
+        more_about="Більше про мене",
+        contact_h="Попрацюймо разом",
+        contact_text="Я відкрита до віддаленої роботи на повний день у продуктовому, UI/UX та креативному дизайні, а також до фриланс-проєктів. Розкажіть про свою ідею, і я вам відповім.",
+        copy="Копіювати", copied="Скопійовано", telegram_line="Telegram",
+        tagline="Вдень проєктує інтерфейси, вночі пише хорор-історії.",
+        top="Нагору", based="Живу в Україні, працюю віддалено",
+        menu_email="Пошта",
+        a_h1="Привіт, я Софія,<br>продуктова дизайнерка.",
+        a_lead="Люблю перетворювати ідеї на речі, якими люди справді користуються. Мій головний фокус — UI/UX і продуктовий дизайн, але я також люблю працювати з візуалом, креативними концепціями та цифровими продуктами.",
+        a_status="Відкрита до пропозицій. Живу в Україні, працюю віддалено або на фрилансі.",
+        a_photo_alt="Портрет Софії Хасанової",
+        a_bg="Мій шлях",
+        a_bg_rows=[("Освіта", "Маркетинг", "Навчив мене починати кожен проєкт із користувача й цілі бізнесу."),
+                   ("Освіта", "Графічний та UI/UX-дизайн", "Спершу вивчала графічний дизайн, потім — UI/UX і продуктовий."),
+                   ("Досвід", "Графічний дизайн", "Логотипи, постери, візитівки, візуали для соцмереж і рекламні креативи."),
+                   ("Зараз", "Продуктовий та UI/UX-дизайн", "Юзер-флоу, інтерфейси й дизайн-системи у Figma, а робочі версії збираю в Claude Code. Плюс контент для соцмереж LOST — застосунку-навігатора.")],
+        a_do="Що я роблю",
+        a_do_cols=[("Продукт і UI/UX", "Зрозумілі та зручні інтерфейси для веб- і мобільних продуктів.", ["Юзер-флоу та вайрфрейми", "Веб- і мобільні інтерфейси", "Дизайн-системи та UI-кіти", "Лендинги"]),
+                   ("Від дизайну до коду", "Перетворюю свої макети з Figma на робочі прототипи й сайти.", ["Робочі прототипи з Claude Code", "Сайти у Webflow та Framer", "Перевірка кожного екрана перед запуском"]),
+                   ("Креативи й контент", "Графічний дизайн, рекламні креативи й контент для соцмереж брендів.", ["Рекламні креативи для соцмереж", "Шаблони постів і сторіс", "Контент-плани", "Монтаж Reels у CapCut"])],
+        a_how="Як я працюю",
+        a_how_steps=[("Розібратися", "Починаю з людей: хто вони, що їм потрібно і що їм заважає."),
+                     ("Накидати", "Швидкі флоу та вайрфрейми, щоб перевірити ідеї, перш ніж щось шліфувати."),
+                     ("Спроєктувати", "Чисті інтерфейси та компоненти у Figma, перевірені на реальному контенті."),
+                     ("Зібрати", "Робоча версія в Claude Code або Webflow, яку я тестую й постійно покращую.")],
+        a_tools="Інструменти", a_tools_list="Figma, Claude Code, Webflow, Framer, CapCut, Unity",
+        a_off="Поза роботою",
+        a_off_items=[("Ігри", "Багато граю. Мене завжди тягне до ігрових світів, візуального стилю, інтерфейсів і сторітелінгу."),
+                     ("Розробка ігор", "Роблю власну хорор-гру й паралельно розбираюся в геймдизайні, сторітелінгу та розробці."),
+                     ("Кіно, аніме та фан-едіти", "Люблю фільми, серіали й аніме. Колись робила фан-едіти й досі люблю експериментувати з візуалом, рухом і таймінгом."),
+                     ("Креативні експерименти", "Люблю пробувати нові інструменти, гратися з різними ідеями й робити щось просто тому, що можу.")],
+    ),
+}
+
+VERSION = "9"
+
+ENERGY = """<div class="energy" role="img" aria-label="{alt}">
+<div class="energy-card">
+<div class="energy-head"><span><small>Energy this week</small><b>126 kWh</b></span><em>−12%</em></div>
+<div class="energy-bars"><i style="height:45%"></i><i style="height:68%"></i><i style="height:52%"></i><i class="on" style="height:92%"></i><i style="height:60%"></i><i style="height:76%"></i><i style="height:40%"></i></div>
+<div class="energy-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+</div>
+</div>"""
+
+ICON_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+ICON_L = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'
+ICON_R = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>'
+
+
+def head(t, page, depth):
+    up = "../" * depth
+    path = "" if page == "home" else "about/"
+    here = SITE + ("" if t["lang"] == "en" else "ua/") + path
+    en_url, uk_url = SITE + path, SITE + "ua/" + path
+    title = t["title"] if page == "home" else t["about_title"]
+    return f"""<!doctype html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{t['desc']}">
+<link rel="canonical" href="{here}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="uk" href="{uk_url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{t['desc']}">
+<meta property="og:url" content="{here}">
+<meta property="og:image" content="{SITE}assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{up}assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}css/style.css?v={VERSION}">
+</head>
+<body>
+<a class="skip-link" href="#content">{t['skip']}</a>
+"""
+
+
+def header(t, page, depth):
+    up = "../" * depth
+    home = "" if page == "home" else ("../" if depth else "")
+    home_href = "./" if page == "home" else "../"
+    anchors = ["#work", "#creatives", "#writing", "#about"]
+    links = []
+    for label, a in zip(t["nav"], anchors):
+        if a == "#about" and page == "about":
+            links.append(f'<a href="#top" aria-current="page">{label}</a>')
+        elif a == "#about":
+            links.append(f'<a href="about/">{label}</a>')
+        else:
+            links.append(f'<a href="{"" if page == "home" else "../"}{a}">{label}</a>')
+    # language switch: same page in the other language
+    if t["lang"] == "en":
+        other = ("ua/" if page == "home" else "../ua/about/")
+    else:
+        other = ("../" if page == "home" else "../../about/")
+    is_ua = " is-ua" if t["lang"] == "uk" else ""
+    other_lang = "uk" if t["lang"] == "en" else "en"
+    return f"""<header class="hdr" id="top">
+<a class="brand" href="{home_href}">{t['name']}</a>
+<nav class="nav" aria-label="Main">
+{chr(10).join(links)}
+</nav>
+<a class="lang{is_ua}" href="{other}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{t['switch_label']}"><span>EN</span><span>UA</span></a>
+<a class="btn btn-primary hcta" href="#contact">{t['say_hi']}</a>
+</header>
+"""
+
+
+def contact(t):
+    return f"""<section class="section contact" id="contact">
+<div class="wrap">
+<h2 class="h2">{t['contact_h']}</h2>
+<p class="lead">{t['contact_text']}</p>
+<div class="contact-links">
+<div class="contact-row">
+<a class="contact-main" href="mailto:{EMAIL}">{EMAIL}</a>
+<button class="btn btn-quiet" type="button" data-copy="{EMAIL}" data-copied="{t['copied']}">{t['copy']}</button>
+</div>
+<a class="contact-tg" href="{TELEGRAM}" target="_blank" rel="noopener">{t['telegram_line']} @kalvaaani</a>
+</div>
+</div>
+</section>
+"""
+
+
+def footer(t):
+    return f"""<footer class="footer">
+<div class="wrap footer-inner">
+<p class="footer-tag">{t['tagline']}</p>
+<nav class="footer-links" aria-label="Social">
+<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
+<a href="{BEHANCE}" target="_blank" rel="noopener">Behance</a>
+<a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
+<a href="{THREADS}" target="_blank" rel="noopener">Threads</a>
+<a href="{TELEGRAM}" target="_blank" rel="noopener">Telegram</a>
+</nav>
+<p class="footer-meta"><span>© 2026 {t['name']}</span><span>{t['based']}</span><a href="#top">{t['top']}</a></p>
+</div>
+</footer>
+"""
+
+
+def end(depth):
+    up = "../" * depth
+    return f'<script src="{up}js/main.js?v={VERSION}"></script>\n</body>\n</html>\n'
+
+
+def sheet(t, p, up):
+    ads = p["ads"]
+    alt = lambda a: t["alt_ad"](a[1], a[2], a[3], a[4], p["concept"])
+    slides = "\n".join(
+        f'<figure class="sheet-slide"><img src="{up}assets/creatives/{p["dir"]}/{a[0]}.jpg" width="1080" height="1350" alt="{alt(a)}" loading="lazy" decoding="async"><figcaption>{a[1]}</figcaption></figure>'
+        for a in ads)
+    return f"""<dialog class="sheet" id="{p['id']}" aria-labelledby="{p['id']}-title">
+<div class="sheet-head">
+<span class="sheet-title" id="{p['id']}-title">{p['title']}</span>
+<span class="sheet-count" aria-live="polite">1 / {len(ads)}</span>
+<button class="sheet-btn sheet-close" type="button" aria-label="{t['close']}">{ICON_X}</button>
+</div>
+<div class="sheet-track" tabindex="0">
+{slides}
+</div>
+<div class="sheet-nav">
+<button class="sheet-btn sheet-prev" type="button" aria-label="{t['prev']}">{ICON_L}</button>
+<a class="sheet-link" href="{p['url']}" target="_blank" rel="noopener" aria-label="{t['open_pack'].format(p['title'])}">{t['on_behance']}</a>
+<button class="sheet-btn sheet-next" type="button" aria-label="{t['next']}">{ICON_R}</button>
+</div>
+</dialog>"""
+
+
+def home(t, depth):
+    up = "../" * depth
+    a = f"{up}assets/"
+    c = t["cases"]
+    p1, p2 = PACKS
+    # hero strip: two covers and three creatives
+    strip = [
+        f'<a class="strip-item strip-wide" href="#work"><img src="{a}work/shliuz.jpg" width="808" height="632" alt="{c[0]["alt"]}"></a>',
+        f'<a class="strip-item strip-wide" href="#work"><img src="{a}work/archive-001.jpg" width="808" height="632" alt="{c[1]["alt"]}"></a>',
+    ]
+    for p, i in [(p1, 0), (p2, 2), (p1, 9)]:
+        ad = p["ads"][i]
+        strip.append(f'<button class="strip-item" type="button" data-open="{p["id"]}" data-index="{i}"><img src="{a}creatives/{p["dir"]}/{ad[0]}-sm.jpg" width="480" height="600" alt="{t["alt_ad"](ad[1], ad[2], ad[3], ad[4], p["concept"])}"></button>')
+
+    def case(x, cls):
+        visual = (f'<img src="{a}work/{x["img"]}" width="808" height="632" alt="{x["alt"]}" loading="lazy" decoding="async">'
+                  if x["img"] else ENERGY.format(alt=x["alt"]))
+        return f"""<a class="case {cls}" href="{x['url']}" target="_blank" rel="noopener">
+<div class="case-visual">{visual}</div>
+<h3 class="h3">{x['title']}</h3>
+<p class="case-text">{x['text']}</p>
+<p class="meta">{x['kind']}</p>
+</a>"""
+
+    more = "\n".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{d}</span></li>' for n, d, u in t["more"])
+
+    def pack(p):
+        alt = lambda ad: t["alt_ad"](ad[1], ad[2], ad[3], ad[4], p["concept"])
+        thumbs = "\n".join(
+            f'<button class="pack-thumb" type="button" data-open="{p["id"]}" data-index="{i}"><img src="{a}creatives/{p["dir"]}/{p["ads"][i][0]}-sm.jpg" width="480" height="600" alt="{alt(p["ads"][i])}" loading="lazy" decoding="async"></button>'
+            for i in p["show"])
+        return f"""<div class="pack">
+<div class="pack-info">
+<h3 class="h3">{p['title']}</h3>
+<p class="case-text">{p['text'][t['lang']]}</p>
+<div class="pack-actions">
+<button class="btn btn-outline" type="button" data-open="{p['id']}" data-index="0">{t['view_all']}</button>
+<a class="text-link" href="{p['url']}" target="_blank" rel="noopener" aria-label="{t['open_pack'].format(p['title'])}">{t['on_behance']}</a>
+</div>
+</div>
+<div class="pack-grid">
+{thumbs}
+</div>
+{sheet(t, p, up)}
+</div>"""
+
+    return f"""<main id="content">
+<section class="hero">
+<div class="wrap">
+<h1 class="display">{t['h1']}</h1>
+<p class="lead hero-lead">{t['lead']}</p>
+</div>
+<div class="strip" aria-label="{t['strip_label']}">
+{chr(10).join(strip)}
+</div>
+</section>
+
+<section class="section" id="work">
+<div class="wrap">
+<div class="section-head">
+<h2 class="h2">{t['work']}</h2>
+<a class="text-link" href="{BEHANCE}" target="_blank" rel="noopener">{t['all_behance']}</a>
+</div>
+<div class="cases">
+{case(c[0], 'case-lg')}
+{case(c[1], 'case-sm')}
+{case(c[2], 'case-sm')}
+<div class="more">
+<h3 class="label">{t['more_title']}</h3>
+<ul>
+{more}
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="creatives">
+<div class="wrap">
+<div class="section-head">
+<h2 class="h2">{t['creatives']}</h2>
+<p class="note">{t['concept_note']}</p>
+</div>
+{pack(p1)}
+{pack(p2)}
+</div>
+</section>
+
+<section class="section split" id="writing">
+<div class="wrap split-inner">
+<h2 class="label">{t['writing']}</h2>
+<div class="split-body">
+<p class="meta">{t['article_meta']}</p>
+<h3 class="h3"><a href="{DOU}" target="_blank" rel="noopener">{t['article_title']}</a></h3>
+<p class="case-text">{t['article_text']}</p>
+<a class="text-link" href="{DOU}" target="_blank" rel="noopener">{t['read']}</a>
+</div>
+</div>
+</section>
+
+<section class="section split">
+<div class="wrap split-inner">
+<h2 class="label">{t['building']}</h2>
+<div class="split-body game">
+<img src="{a}day-or-night.png" width="760" height="760" alt="{t['game_alt']}" loading="lazy" decoding="async">
+<div>
+<h3 class="h3">Day or Night</h3>
+<p class="game-tag">{t['game_tagline']}</p>
+<p class="case-text">{t['game_text']}</p>
+<p class="meta">{t['game_status']}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section split" id="about">
+<div class="wrap split-inner">
+<h2 class="label">{t['about']}</h2>
+<div class="split-body">
+<p class="lead">{t['about_text']}</p>
+<a class="text-link" href="about/">{t['more_about']}</a>
+</div>
+</div>
+</section>
+
+{contact(t)}
+</main>
+"""
+
+
+def about(t, depth):
+    up = "../" * depth
+    bg = "\n".join(f'<li><span class="meta">{k}</span><div><h3 class="h3">{h}</h3><p class="case-text">{d}</p></div></li>' for k, h, d in t["a_bg_rows"])
+    cols = "\n".join(
+        f'<div><h3 class="h3">{h}</h3><p class="case-text">{d}</p><ul class="list">{"".join(f"<li>{x}</li>" for x in items)}</ul></div>'
+        for h, d, items in t["a_do_cols"])
+    steps = "\n".join(f'<li><h3 class="h3">{h}</h3><p class="case-text">{d}</p></li>' for h, d in t["a_how_steps"])
+    off = "\n".join(f'<div><h3 class="h3">{h}</h3><p class="case-text">{d}</p></div>' for h, d in t["a_off_items"])
+    return f"""<main id="content">
+<section class="hero about-hero">
+<div class="wrap about-hero-inner">
+<div>
+<h1 class="display">{t['a_h1']}</h1>
+<p class="lead">{t['a_lead']}</p>
+<p class="status">{t['a_status']}</p>
+</div>
+<img class="portrait" src="{up}assets/sophia.jpg" width="600" height="750" alt="{t['a_photo_alt']}">
+</div>
+</section>
+
+<section class="section split">
+<div class="wrap split-inner">
+<h2 class="label">{t['a_bg']}</h2>
+<ol class="rows split-body">
+{bg}
+</ol>
+</div>
+</section>
+
+<section class="section split">
+<div class="wrap split-inner">
+<h2 class="label">{t['a_do']}</h2>
+<div class="cols split-body">
+{cols}
+</div>
+</div>
+</section>
+
+<section class="section split">
+<div class="wrap split-inner">
+<h2 class="label">{t['a_how']}</h2>
+<ol class="steps split-body">
+{steps}
+</ol>
+</div>
+</section>
+
+<section class="section split">
+<div class="wrap split-inner">
+<h2 class="label">{t['a_tools']}</h2>
+<p class="lead split-body">{t['a_tools_list']}</p>
+</div>
+</section>
+
+<section class="section split">
+<div class="wrap split-inner">
+<h2 class="label">{t['a_off']}</h2>
+<div class="cols cols-2 split-body">
+{off}
+</div>
+</div>
+</section>
+
+{contact(t)}
+</main>
+"""
+
+
+def build():
+    for lang, base in [("en", ROOT), ("uk", ROOT / "ua")]:
+        t = T[lang]
+        d0 = 0 if lang == "en" else 1
+        pages = [("home", base / "index.html", d0), ("about", base / "about" / "index.html", d0 + 1)]
+        for page, path, depth in pages:
+            body = home(t, depth) if page == "home" else about(t, depth)
+            html = head(t, page, depth) + header(t, page, depth) + body + footer(t) + end(depth)
+            if page == "about":
+                html = html.replace('href="about/"', 'href="#top"')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(html, encoding="utf-8")
+            print("wrote", path.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    build()
