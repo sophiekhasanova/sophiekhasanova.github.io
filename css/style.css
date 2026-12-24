@@ -1132,9 +1132,10 @@ html.sheet-lock {
   .hero-actions .btn {
     flex: 1 1 auto;
   }
+  /* a small fan of three cards instead of the whole desk */
   .desk {
-    height: 290px;
-    margin-top: 28px;
+    height: 190px;
+    margin-top: 36px;
   }
   .card {
     border-radius: 12px;
@@ -1142,10 +1143,10 @@ html.sheet-lock {
       0 1px 2px #1414160f,
       0 8px 18px -10px #1414162e;
   }
-  .card-1 { --x: 5%; --y: 6%; --w: 50%; --r: -4deg; }
-  .card-2 { --x: 63%; --y: 3%; --w: 29%; --r: 5deg; }
-  .card-3 { --x: 43%; --y: 46%; --w: 50%; --r: -2deg; }
-  .card-4 { --x: 9%; --y: 52%; --w: 26%; --r: 4deg; }
+  .card-1 { --x: 26%; --y: 10%; --w: 48%; --r: 0deg; z-index: 3; }
+  .card-2 { --x: 8%; --y: 8%; --w: 28%; --r: -7deg; }
+  .card-4 { --x: 64%; --y: 8%; --w: 28%; --r: 7deg; }
+  .card-3,
   .card-5,
   .card-6 {
     display: none;
