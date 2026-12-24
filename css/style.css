@@ -1109,9 +1109,15 @@ html.sheet-lock {
     gap: 14px;
     height: auto;
     margin: 0 calc(var(--gutter) * -1);
-    padding: 16px var(--gutter) 24px;
+    padding: 20px var(--gutter) 40px;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+  .hero {
+    padding-bottom: 0;
+  }
+  .hero + .section {
+    padding-top: 32px;
   }
   .collage::-webkit-scrollbar {
     display: none;
@@ -1121,6 +1127,7 @@ html.sheet-lock {
     inset: auto;
     flex: none;
     width: 150px;
+    box-shadow: 0 10px 22px -10px #14141640;
   }
   .clg-1,
   .clg-4 {
@@ -1149,9 +1156,6 @@ html.sheet-lock {
     grid-column: 1 / -1;
     grid-row: 2;
     min-width: 0;
-  }
-  .collage {
-    padding-bottom: 8px;
   }
   .section-head {
     flex-direction: column;
