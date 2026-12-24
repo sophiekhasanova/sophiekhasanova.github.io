@@ -106,10 +106,9 @@ T = {
         more_about="More about me",
         contact_h="Let’s work together",
         contact_text="I’m open to remote full-time roles in product, UI/UX and creative design, and to freelance projects. Tell me about your idea, and I’ll get back to you.",
-        copy="Copy", copied="Copied", telegram_line="Telegram",
+        copy="Copy", copied="Copied",
         tagline="Designs interfaces by day, writes horror stories by night.",
         top="Back to top", based="Based in Ukraine, working remotely",
-        menu_email="Email",
         # about page
         a_h1="Hi, I’m Sophia,<br>a product designer.",
         a_lead="I love turning ideas into things people can actually use. My main focus is UI/UX and product design, but I also enjoy working with visuals, creative concepts and digital experiences.",
@@ -185,10 +184,9 @@ T = {
         more_about="Більше про мене",
         contact_h="Попрацюймо разом",
         contact_text="Я відкрита до віддаленої роботи на повний день у продуктовому, UI/UX та креативному дизайні, а також до фриланс-проєктів. Розкажіть про свою ідею, і я вам відповім.",
-        copy="Копіювати", copied="Скопійовано", telegram_line="Telegram",
+        copy="Копіювати", copied="Скопійовано",
         tagline="Вдень проєктує інтерфейси, вночі пише хорор-історії.",
         top="Нагору", based="Живу в Україні, працюю віддалено",
-        menu_email="Пошта",
         a_h1="Привіт, я Софія,<br>продуктова дизайнерка.",
         a_lead="Люблю перетворювати ідеї на речі, якими люди справді користуються. Мій головний фокус — UI/UX і продуктовий дизайн, але я також люблю працювати з візуалом, креативними концепціями та цифровими продуктами.",
         a_status="Відкрита до пропозицій. Живу в Україні, працюю віддалено або на фрилансі.",
@@ -264,8 +262,6 @@ def head(t, page, depth):
 
 
 def header(t, page, depth):
-    up = "../" * depth
-    home = "" if page == "home" else ("../" if depth else "")
     home_href = "./" if page == "home" else "../"
     anchors = ["#work", "#creatives", "#writing", "#about"]
     links = []

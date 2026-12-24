@@ -442,11 +442,21 @@ html.leaving body {
   aspect-ratio: 4 / 5;
   transform: rotate(7deg);
 }
-.clg-1:hover { transform: rotate(-4deg) translateY(-8px); }
-.clg-2:hover { transform: rotate(5deg) translateY(-8px); }
-.clg-3:hover { transform: rotate(3deg) translateY(-8px); }
-.clg-4:hover { transform: rotate(-2deg) translateY(-8px); }
-.clg-5:hover { transform: rotate(7deg) translateY(-8px); }
+.clg-1:hover {
+  transform: rotate(-4deg) translateY(-8px);
+}
+.clg-2:hover {
+  transform: rotate(5deg) translateY(-8px);
+}
+.clg-3:hover {
+  transform: rotate(3deg) translateY(-8px);
+}
+.clg-4:hover {
+  transform: rotate(-2deg) translateY(-8px);
+}
+.clg-5:hover {
+  transform: rotate(7deg) translateY(-8px);
+}
 
 /* sections */
 .section {
@@ -651,7 +661,7 @@ html.leaving body {
   transform: translateY(-6px);
 }
 
-/* gallery sheet */
+/* creatives sheet */
 .sheet {
   --slide-w: min(82vw, calc((min(90vh, 900px) - 180px) * 0.8));
   position: fixed;
@@ -666,9 +676,9 @@ html.leaving body {
   margin: 0;
   padding: 14px 0 18px;
   border: 0;
-  border-radius: 12px 12px 0 0;
-  background: #120e1f;
-  color: #fff;
+  border-radius: 24px 24px 0 0;
+  background: #fff;
+  color: var(--ink);
   transform: translateY(100%);
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -679,7 +689,7 @@ html.leaving body {
   transform: none;
 }
 .sheet::backdrop {
-  background: #120e1fa6;
+  background: #14141673;
 }
 .sheet-head {
   display: flex;
@@ -693,7 +703,7 @@ html.leaving body {
 }
 .sheet-count {
   margin-right: auto;
-  color: #a9a2bf;
+  color: var(--muted);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
@@ -704,12 +714,12 @@ html.leaving body {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: #ffffff17;
-  color: #fff;
+  background: var(--surface);
+  color: var(--ink);
   cursor: pointer;
 }
 .sheet-btn:hover {
-  background: #ffffff2b;
+  background: #e7e7ea;
 }
 .sheet-track {
   flex: 1;
@@ -737,11 +747,11 @@ html.leaving body {
 .sheet-slide img {
   width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: 8px;
+  border-radius: 14px;
 }
 .sheet-slide figcaption {
   margin-top: 10px;
-  color: #a9a2bf;
+  color: var(--muted);
   font-size: 15px;
 }
 .sheet-nav {
@@ -754,38 +764,12 @@ html.leaving body {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #fff;
+  color: var(--ink);
   font-weight: 600;
   text-underline-offset: 4px;
 }
 html.sheet-lock {
   overflow: hidden;
-}
-
-.sheet {
-  background: #fff;
-  color: var(--ink);
-  border-radius: 24px 24px 0 0;
-}
-.sheet::backdrop {
-  background: #14141673;
-}
-.sheet-count,
-.sheet-slide figcaption {
-  color: var(--muted);
-}
-.sheet-btn {
-  background: var(--surface);
-  color: var(--ink);
-}
-.sheet-btn:hover {
-  background: #e7e7ea;
-}
-.sheet-link {
-  color: var(--ink);
-}
-.sheet-slide img {
-  border-radius: 14px;
 }
 
 /* writing and game */
