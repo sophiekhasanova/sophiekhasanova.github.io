@@ -64,9 +64,10 @@ T = {
         desc="Sophia Khasanova, product and UI/UX designer from Ukraine. Interfaces, design to code with Claude Code, and ad creatives. Open to remote roles and freelance.",
         skip="Skip to content", nav=["Work", "Creatives", "Writing", "About"], say_hi="Say hi",
         switch_label="Українська версія",
-        h1="I design products,<br>and then I build them.",
-        lead="Product, UI/UX and creative designer from Ukraine. I design interfaces and ad creatives, and build them into working websites with Claude Code. Open to remote roles and freelance.",
-        strip_label="Recent work",
+        h1="I design interfaces and ad creatives, then build them into working websites.",
+        status="Open to remote full-time roles and freelance",
+        see_work="See my work", write_tg="Write on Telegram", view_case="View case",
+        collage_label="A few pieces of my work",
         work="Work", all_behance="All projects on Behance",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
@@ -87,12 +88,10 @@ T = {
               ("Knowbase", "Online learning platform", "https://www.behance.net/gallery/245199261/Online-Learning-Platform-UIUX-Design"),
               ("AI Planning Platform", "Landing page for a daily planner", "https://www.behance.net/gallery/251711551/AI-Planning-Platform-Landing-Page")],
         creatives="Ad creatives",
-        concept_note="Some of the ads are concept work and were not commissioned by the brands.",
-        view_all="View all 12", on_behance="Behance", open_pack="Open {} on Behance",
+        concept_note="Some of the ads are concept work and were not commissioned by the brands.", on_behance="Behance", open_pack="Open {} on Behance",
         close="Close", prev="Previous", next="Next",
         alt_ad=lambda b, en, uk, q, c: f"{b} {'concept ' if c else ''}ad: {en}. {q}",
         writing="Writing",
-        night_line="By night: ad creatives, stories and a horror game.",
         article_title="Navigator without GPS: how to design an interface when geolocation lies",
         article_meta="DOU, October 2026, in Ukrainian",
         article_text="LOST is a free navigator for drivers in Ukraine, where GPS often jumps or drops out. I break down how its interface keeps people on route anyway.",
@@ -144,9 +143,10 @@ T = {
         desc="Софія Хасанова — продуктова та UI/UX-дизайнерка з України. Інтерфейси, дизайн у код із Claude Code і рекламні креативи. Відкрита до віддаленої роботи та фрилансу.",
         skip="Перейти до змісту", nav=["Роботи", "Креативи", "Статті", "Про мене"], say_hi="Написати",
         switch_label="English version",
-        h1="Я проєктую продукти,<br>а потім сама їх збираю.",
-        lead="Продуктова, UI/UX- та креативна дизайнерка з України. Проєктую інтерфейси й рекламні креативи та збираю їх у робочі сайти за допомогою Claude Code. Відкрита до віддаленої роботи та фрилансу.",
-        strip_label="Останні роботи",
+        h1="Проєктую інтерфейси й рекламні креативи, а потім збираю їх у робочі сайти.",
+        status="Відкрита до віддаленої роботи на повний день і фрилансу",
+        see_work="Мої роботи", write_tg="Написати в Telegram", view_case="Дивитися кейс",
+        collage_label="Кілька моїх робіт",
         work="Роботи", all_behance="Усі проєкти на Behance",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
@@ -167,12 +167,10 @@ T = {
               ("Knowbase", "Платформа онлайн-навчання", "https://www.behance.net/gallery/245199261/Online-Learning-Platform-UIUX-Design"),
               ("AI Planning Platform", "Лендинг планувальника дня", "https://www.behance.net/gallery/251711551/AI-Planning-Platform-Landing-Page")],
         creatives="Рекламні креативи",
-        concept_note="Частина креативів — концепти, вони не створювалися на замовлення брендів.",
-        view_all="Переглянути всі 12", on_behance="Behance", open_pack="Відкрити {} на Behance",
+        concept_note="Частина креативів — концепти, вони не створювалися на замовлення брендів.", on_behance="Behance", open_pack="Відкрити {} на Behance",
         close="Закрити", prev="Попередній", next="Наступний",
         alt_ad=lambda b, en, uk, q, c: f"{'Концепт-реклама' if c else 'Реклама'} {b}: {uk}. {q}",
         writing="Статті",
-        night_line="А вночі: рекламні креативи, історії та хорор-гра.",
         article_title="Навігатор без GPS: як проєктувати інтерфейс, коли геолокація бреше",
         article_meta="DOU, жовтень 2026, українською",
         article_text="LOST — безкоштовний навігатор для водіїв в Україні, де GPS часто стрибає або зникає. Розбираю, як його інтерфейс усе одно тримає людей на маршруті.",
@@ -218,7 +216,7 @@ T = {
     ),
 }
 
-VERSION = "10"
+VERSION = "11"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -255,7 +253,7 @@ def head(t, page, depth):
 <meta property="og:url" content="{here}">
 <meta property="og:image" content="{SITE}assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FAFAF8">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}css/style.css?v={VERSION}">
@@ -291,22 +289,26 @@ def header(t, page, depth):
 {chr(10).join(links)}
 </nav>
 <a class="lang{is_ua}" href="{other}" hreflang="{other_lang}" lang="{other_lang}" aria-label="{t['switch_label']}"><span>EN</span><span>UA</span></a>
-<a class="btn btn-primary hcta" href="#contact">{t['say_hi']}</a>
+<a class="btn btn-outline hcta" href="#contact">{t['say_hi']}</a>
 </header>
 """
 
 
 def contact(t):
-    return f"""<section class="section night contact" id="contact">
+    return f"""<section class="section contact" id="contact">
 <div class="wrap">
+<div class="contact-box">
+<div>
 <h2 class="h2">{t['contact_h']}</h2>
-<p class="lead">{t['contact_text']}</p>
+<p class="contact-text">{t['contact_text']}</p>
+</div>
 <div class="contact-links">
+<a class="btn btn-primary" href="{TELEGRAM}" target="_blank" rel="noopener">{t['write_tg']}</a>
 <div class="contact-row">
-<a class="contact-main" href="mailto:{EMAIL}">{EMAIL}</a>
+<a class="contact-mail" href="mailto:{EMAIL}">{EMAIL}</a>
 <button class="btn btn-quiet" type="button" data-copy="{EMAIL}" data-copied="{t['copied']}">{t['copy']}</button>
 </div>
-<a class="contact-tg" href="{TELEGRAM}" target="_blank" rel="noopener">{t['telegram_line']} @kalvaaani</a>
+</div>
 </div>
 </div>
 </section>
@@ -314,7 +316,7 @@ def contact(t):
 
 
 def footer(t):
-    return f"""<footer class="footer night">
+    return f"""<footer class="footer">
 <div class="wrap footer-inner">
 <p class="footer-tag">{t['tagline']}</p>
 <nav class="footer-links" aria-label="Social">
@@ -363,42 +365,47 @@ def home(t, depth):
     a = f"{up}assets/"
     c = t["cases"]
     p1, p2 = PACKS
-    # hero strip: two covers and three creatives
-    strip = [
-        f'<a class="strip-item strip-wide" href="#work"><img src="{a}work/shliuz.jpg" width="808" height="632" alt="{c[0]["alt"]}"></a>',
-        f'<a class="strip-item strip-wide" href="#work"><img src="{a}work/archive-001.jpg" width="808" height="632" alt="{c[1]["alt"]}"></a>',
-    ]
-    for p, i in [(p1, 0), (p2, 2), (p1, 9)]:
-        ad = p["ads"][i]
-        strip.append(f'<button class="strip-item" type="button" data-open="{p["id"]}" data-index="{i}"><img src="{a}creatives/{p["dir"]}/{ad[0]}-sm.jpg" width="480" height="600" alt="{t["alt_ad"](ad[1], ad[2], ad[3], ad[4], p["concept"])}"></button>')
+    alt_of = lambda p, ad: t["alt_ad"](ad[1], ad[2], ad[3], ad[4], p["concept"])
 
-    def case(x, cls):
+    # hero collage: two covers and three ads, laid out loosely
+    def ad_card(p, i, n):
+        ad = p["ads"][i]
+        return (f'<button class="clg clg-{n}" type="button" data-open="{p["id"]}" data-index="{i}">'
+                f'<img src="{a}creatives/{p["dir"]}/{ad[0]}-sm.jpg" width="480" height="600" alt="{alt_of(p, ad)}"></button>')
+    collage = [
+        f'<a class="clg clg-1" href="{c[0]["url"]}" target="_blank" rel="noopener"><img src="{a}work/shliuz.jpg" width="808" height="632" alt="{c[0]["alt"]}"></a>',
+        ad_card(p1, 0, 2),
+        ad_card(p2, 1, 3),
+        f'<a class="clg clg-4" href="{c[1]["url"]}" target="_blank" rel="noopener"><img src="{a}work/archive-001.jpg" width="808" height="632" alt="{c[1]["alt"]}"></a>',
+        ad_card(p1, 6, 5),
+    ]
+
+    def case(x):
         visual = (f'<img src="{a}work/{x["img"]}" width="808" height="632" alt="{x["alt"]}" loading="lazy" decoding="async">'
                   if x["img"] else ENERGY.format(alt=x["alt"]))
-        return f"""<a class="case {cls}" href="{x['url']}" target="_blank" rel="noopener">
+        return f"""<a class="case" href="{x['url']}" target="_blank" rel="noopener">
 <div class="case-visual">{visual}</div>
+<div class="case-body">
+<p class="meta">{x['kind']}</p>
 <h3 class="h3">{x['title']}</h3>
 <p class="case-text">{x['text']}</p>
-<p class="meta">{x['kind']}</p>
+<span class="case-go">{t['view_case']}</span>
+</div>
 </a>"""
 
     more = "\n".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{d}</span></li>' for n, d, u in t["more"])
 
     def pack(p):
-        alt = lambda ad: t["alt_ad"](ad[1], ad[2], ad[3], ad[4], p["concept"])
         thumbs = "\n".join(
-            f'<button class="pack-thumb" type="button" data-open="{p["id"]}" data-index="{i}"><img src="{a}creatives/{p["dir"]}/{p["ads"][i][0]}-sm.jpg" width="480" height="600" alt="{alt(p["ads"][i])}" loading="lazy" decoding="async"></button>'
-            for i in p["show"])
+            f'<button class="line-item" type="button" data-open="{p["id"]}" data-index="{i}"><img src="{a}creatives/{p["dir"]}/{ad[0]}-sm.jpg" width="480" height="600" alt="{alt_of(p, ad)}" loading="lazy" decoding="async"></button>'
+            for i, ad in enumerate(p["ads"]))
         return f"""<div class="pack">
-<div class="pack-info">
-<h3 class="h3">{p['title']}</h3>
-<p class="case-text">{p['text'][t['lang']]}</p>
-<div class="pack-actions">
-<button class="btn btn-outline" type="button" data-open="{p['id']}" data-index="0">{t['view_all']}</button>
+<div class="pack-head">
+<h3 class="pack-title">{p['title']}</h3>
+<p class="pack-text">{p['text'][t['lang']]}</p>
 <a class="text-link" href="{p['url']}" target="_blank" rel="noopener" aria-label="{t['open_pack'].format(p['title'])}">{t['on_behance']}</a>
 </div>
-</div>
-<div class="pack-grid">
+<div class="line">
 {thumbs}
 </div>
 {sheet(t, p, up)}
@@ -406,12 +413,18 @@ def home(t, depth):
 
     return f"""<main id="content">
 <section class="hero">
-<div class="wrap">
+<div class="wrap hero-inner">
+<div class="hero-text">
+<p class="status"><i aria-hidden="true"></i>{t['status']}</p>
 <h1 class="display">{t['h1']}</h1>
-<p class="lead hero-lead">{t['lead']}</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#work">{t['see_work']}</a>
+<a class="btn btn-outline" href="{TELEGRAM}" target="_blank" rel="noopener">{t['write_tg']}</a>
 </div>
-<div class="strip" aria-label="{t['strip_label']}">
-{chr(10).join(strip)}
+</div>
+<div class="collage" aria-label="{t['collage_label']}">
+{chr(10).join(collage)}
+</div>
 </div>
 </section>
 
@@ -422,11 +435,9 @@ def home(t, depth):
 <a class="text-link" href="{BEHANCE}" target="_blank" rel="noopener">{t['all_behance']}</a>
 </div>
 <div class="cases">
-{case(c[0], 'case-feature')}
-<div class="cases-side">
-{case(c[1], 'case-small')}
-{case(c[2], 'case-small')}
-</div>
+{case(c[0])}
+{case(c[1])}
+{case(c[2])}
 </div>
 <div class="more">
 <h3 class="label">{t['more_title']}</h3>
@@ -437,10 +448,8 @@ def home(t, depth):
 </div>
 </section>
 
-<div class="night">
 <section class="section" id="creatives">
 <div class="wrap">
-<p class="night-line">{t['night_line']}</p>
 <div class="section-head">
 <h2 class="h2">{t['creatives']}</h2>
 <p class="note">{t['concept_note']}</p>
@@ -452,36 +461,36 @@ def home(t, depth):
 
 <section class="section">
 <div class="wrap duo">
-<article id="writing">
-<h2 class="h2 h2-sm">{t['writing']}</h2>
-<p class="meta">{t['article_meta']}</p>
+<article id="writing" class="tile">
+<p class="label">{t['writing']}</p>
 <h3 class="h3"><a href="{DOU}" target="_blank" rel="noopener">{t['article_title']}</a></h3>
 <p class="case-text">{t['article_text']}</p>
+<p class="meta">{t['article_meta']}</p>
 <a class="text-link" href="{DOU}" target="_blank" rel="noopener">{t['read']}</a>
 </article>
-<article class="game">
-<h2 class="h2 h2-sm">{t['building']}</h2>
-<div class="game-body">
+<article class="tile game">
 <img src="{a}day-or-night.png" width="760" height="760" alt="{t['game_alt']}" loading="lazy" decoding="async">
 <div>
+<p class="label">{t['building']}</p>
 <h3 class="h3">Day or Night</h3>
 <p class="game-tag">{t['game_tagline']}</p>
 <p class="case-text">{t['game_text']}</p>
 <p class="meta">{t['game_status']}</p>
-</div>
 </div>
 </article>
 </div>
 </section>
 
 <section class="section about-short" id="about">
-<div class="wrap">
-<h2 class="h2 h2-sm">{t['about']}</h2>
-<p class="lead">{t['about_text']}</p>
+<div class="wrap about-short-inner">
+<img src="{a}sophia.jpg" width="600" height="750" alt="{t['a_photo_alt']}" loading="lazy" decoding="async">
+<div>
+<h2 class="label">{t['about']}</h2>
+<p class="about-text">{t['about_text']}</p>
 <a class="text-link" href="about/">{t['more_about']}</a>
 </div>
-</section>
 </div>
+</section>
 
 {contact(t)}
 </main>
