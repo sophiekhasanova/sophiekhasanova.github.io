@@ -217,7 +217,7 @@ T = {
     ),
 }
 
-VERSION = "15"
+VERSION = "16"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -284,7 +284,7 @@ def head(t, page, depth):
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{SITE}assets/og.png">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}assets/favicon.svg?v={VERSION}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}css/style.css?v={VERSION}">
@@ -586,7 +586,7 @@ def extras():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Sophia Khasanova</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg?v={VERSION}" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css?v={VERSION}">
 </head>
 <body>
