@@ -92,6 +92,7 @@ T = {
         close="Close", prev="Previous", next="Next",
         alt_ad=lambda b, en, uk, q, c: f"{b} {'concept ' if c else ''}ad: {en}. {q}",
         writing="Writing",
+        night_line="By night: ad creatives, stories and a horror game.",
         article_title="Navigator without GPS: how to design an interface when geolocation lies",
         article_meta="DOU, October 2026, in Ukrainian",
         article_text="LOST is a free navigator for drivers in Ukraine, where GPS often jumps or drops out. I break down how its interface keeps people on route anyway.",
@@ -171,6 +172,7 @@ T = {
         close="Закрити", prev="Попередній", next="Наступний",
         alt_ad=lambda b, en, uk, q, c: f"{'Концепт-реклама' if c else 'Реклама'} {b}: {uk}. {q}",
         writing="Статті",
+        night_line="А вночі: рекламні креативи, історії та хорор-гра.",
         article_title="Навігатор без GPS: як проєктувати інтерфейс, коли геолокація бреше",
         article_meta="DOU, жовтень 2026, українською",
         article_text="LOST — безкоштовний навігатор для водіїв в Україні, де GPS часто стрибає або зникає. Розбираю, як його інтерфейс усе одно тримає людей на маршруті.",
@@ -216,7 +218,7 @@ T = {
     ),
 }
 
-VERSION = "9"
+VERSION = "10"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -295,7 +297,7 @@ def header(t, page, depth):
 
 
 def contact(t):
-    return f"""<section class="section contact" id="contact">
+    return f"""<section class="section night contact" id="contact">
 <div class="wrap">
 <h2 class="h2">{t['contact_h']}</h2>
 <p class="lead">{t['contact_text']}</p>
@@ -312,7 +314,7 @@ def contact(t):
 
 
 def footer(t):
-    return f"""<footer class="footer">
+    return f"""<footer class="footer night">
 <div class="wrap footer-inner">
 <p class="footer-tag">{t['tagline']}</p>
 <nav class="footer-links" aria-label="Social">
@@ -420,9 +422,12 @@ def home(t, depth):
 <a class="text-link" href="{BEHANCE}" target="_blank" rel="noopener">{t['all_behance']}</a>
 </div>
 <div class="cases">
-{case(c[0], 'case-lg')}
-{case(c[1], 'case-sm')}
-{case(c[2], 'case-sm')}
+{case(c[0], 'case-feature')}
+<div class="cases-side">
+{case(c[1], 'case-small')}
+{case(c[2], 'case-small')}
+</div>
+</div>
 <div class="more">
 <h3 class="label">{t['more_title']}</h3>
 <ul>
@@ -430,11 +435,12 @@ def home(t, depth):
 </ul>
 </div>
 </div>
-</div>
 </section>
 
+<div class="night">
 <section class="section" id="creatives">
 <div class="wrap">
+<p class="night-line">{t['night_line']}</p>
 <div class="section-head">
 <h2 class="h2">{t['creatives']}</h2>
 <p class="note">{t['concept_note']}</p>
@@ -444,22 +450,18 @@ def home(t, depth):
 </div>
 </section>
 
-<section class="section split" id="writing">
-<div class="wrap split-inner">
-<h2 class="label">{t['writing']}</h2>
-<div class="split-body">
+<section class="section">
+<div class="wrap duo">
+<article id="writing">
+<h2 class="h2 h2-sm">{t['writing']}</h2>
 <p class="meta">{t['article_meta']}</p>
 <h3 class="h3"><a href="{DOU}" target="_blank" rel="noopener">{t['article_title']}</a></h3>
 <p class="case-text">{t['article_text']}</p>
 <a class="text-link" href="{DOU}" target="_blank" rel="noopener">{t['read']}</a>
-</div>
-</div>
-</section>
-
-<section class="section split">
-<div class="wrap split-inner">
-<h2 class="label">{t['building']}</h2>
-<div class="split-body game">
+</article>
+<article class="game">
+<h2 class="h2 h2-sm">{t['building']}</h2>
+<div class="game-body">
 <img src="{a}day-or-night.png" width="760" height="760" alt="{t['game_alt']}" loading="lazy" decoding="async">
 <div>
 <h3 class="h3">Day or Night</h3>
@@ -468,18 +470,18 @@ def home(t, depth):
 <p class="meta">{t['game_status']}</p>
 </div>
 </div>
+</article>
 </div>
 </section>
 
-<section class="section split" id="about">
-<div class="wrap split-inner">
-<h2 class="label">{t['about']}</h2>
-<div class="split-body">
+<section class="section about-short" id="about">
+<div class="wrap">
+<h2 class="h2 h2-sm">{t['about']}</h2>
 <p class="lead">{t['about_text']}</p>
 <a class="text-link" href="about/">{t['more_about']}</a>
 </div>
-</div>
 </section>
+</div>
 
 {contact(t)}
 </main>
