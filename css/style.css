@@ -576,36 +576,7 @@ html.leaving body {
 }
 
 .more {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 40px;
-  align-items: baseline;
-  padding-top: 24px;
-}
-.more ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  padding: 0;
-  list-style: none;
-}
-.more li {
-  display: flex;
-  flex-direction: column;
-}
-.more li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  font-weight: 500;
-  text-underline-offset: 4px;
-}
-.more li a:hover {
-  color: var(--accent);
-}
-.more li span {
-  font-size: 14px;
-  color: var(--muted);
+  margin-top: 28px;
 }
 
 /* creatives */
@@ -1163,14 +1134,6 @@ html.sheet-lock {
   }
   .case-body {
     gap: 8px;
-  }
-  .more {
-    flex-direction: column;
-    gap: 12px;
-  }
-  .more ul {
-    flex-direction: column;
-    gap: 6px;
   }
   .duo,
   .cols,

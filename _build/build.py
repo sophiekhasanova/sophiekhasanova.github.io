@@ -68,7 +68,7 @@ T = {
         status="Open to remote full-time roles and freelance",
         see_work="See my work", write_tg="Write on Telegram", view_case="View case",
         collage_label="A few pieces of my work",
-        work="Work", all_behance="All projects on Behance",
+        work="Work",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
                  title='Shliuz <span lang="uk">(Шлюз)</span>', kind="Landing page, live site",
@@ -84,9 +84,6 @@ T = {
                  alt="Illustration of an energy dashboard with a weekly bar chart"),
         ],
         more_title="More on Behance",
-        more=[("Mentora", "Mental health platform for teens", "https://www.behance.net/gallery/240917975/Mental-Health-Support-Platform-UIUX-Design"),
-              ("Knowbase", "Online learning platform", "https://www.behance.net/gallery/245199261/Online-Learning-Platform-UIUX-Design"),
-              ("AI Planning Platform", "Landing page for a daily planner", "https://www.behance.net/gallery/251711551/AI-Planning-Platform-Landing-Page")],
         creatives="Ad creatives",
         concept_note="Some of the ads are concept work and were not commissioned by the brands.", on_behance="Behance", open_pack="Open {} on Behance",
         close="Close", prev="Previous", next="Next",
@@ -107,7 +104,7 @@ T = {
         contact_h="Let’s work together",
         contact_text="I’m open to remote full-time roles in product, UI/UX and creative design, and to freelance projects. Tell me about your idea, and I’ll get back to you.",
         copy="Copy", copied="Copied",
-        tagline="Designs interfaces by day, writes horror stories by night.",
+        tagline="Interfaces, ad creatives and the occasional game.",
         top="Back to top", based="Based in Ukraine, working remotely",
         # about page
         a_h1="Hi, I’m Sophia,<br>a product designer.",
@@ -146,7 +143,7 @@ T = {
         status="Відкрита до віддаленої роботи на повний день і фрилансу",
         see_work="Мої роботи", write_tg="Написати в Telegram", view_case="Дивитися кейс",
         collage_label="Кілька моїх робіт",
-        work="Роботи", all_behance="Усі проєкти на Behance",
+        work="Роботи",
         cases=[
             dict(img="shliuz.jpg", url="https://www.behance.net/gallery/260376611/shljuz-landing-page-for-a-survival-party-game",
                  title="Шлюз", kind="Лендинг, живий сайт",
@@ -162,9 +159,6 @@ T = {
                  alt="Ілюстрація енергетичного дашборду з тижневою діаграмою"),
         ],
         more_title="Ще на Behance",
-        more=[("Mentora", "Платформа психологічної підтримки для підлітків", "https://www.behance.net/gallery/240917975/Mental-Health-Support-Platform-UIUX-Design"),
-              ("Knowbase", "Платформа онлайн-навчання", "https://www.behance.net/gallery/245199261/Online-Learning-Platform-UIUX-Design"),
-              ("AI Planning Platform", "Лендинг планувальника дня", "https://www.behance.net/gallery/251711551/AI-Planning-Platform-Landing-Page")],
         creatives="Рекламні креативи",
         concept_note="Частина креативів — концепти, вони не створювалися на замовлення брендів.", on_behance="Behance", open_pack="Відкрити {} на Behance",
         close="Закрити", prev="Попередній", next="Наступний",
@@ -185,7 +179,7 @@ T = {
         contact_h="Попрацюймо разом",
         contact_text="Я відкрита до віддаленої роботи на повний день у продуктовому, UI/UX та креативному дизайні, а також до фриланс-проєктів. Розкажіть про свою ідею, і я вам відповім.",
         copy="Копіювати", copied="Скопійовано",
-        tagline="Вдень проєктує інтерфейси, вночі пише хорор-історії.",
+        tagline="Інтерфейси, рекламні креативи й часом ігри.",
         top="Нагору", based="Живу в Україні, працюю віддалено",
         a_h1="Привіт, я Софія,<br>продуктова дизайнерка.",
         a_lead="Люблю перетворювати ідеї на речі, якими люди справді користуються. Мій головний фокус — UI/UX і продуктовий дизайн, але я також люблю працювати з візуалом, креативними концепціями та цифровими продуктами.",
@@ -214,7 +208,7 @@ T = {
     ),
 }
 
-VERSION = "12"
+VERSION = "13"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -389,8 +383,6 @@ def home(t, depth):
 </div>
 </a>"""
 
-    more = "\n".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{d}</span></li>' for n, d, u in t["more"])
-
     def pack(p):
         thumbs = "\n".join(
             f'<button class="line-item" type="button" data-open="{p["id"]}" data-index="{i}"><img src="{a}creatives/{p["dir"]}/{ad[0]}-sm.jpg" width="480" height="600" alt="{alt_of(p, ad)}" loading="lazy" decoding="async"></button>'
@@ -428,19 +420,13 @@ def home(t, depth):
 <div class="wrap">
 <div class="section-head">
 <h2 class="h2">{t['work']}</h2>
-<a class="text-link" href="{BEHANCE}" target="_blank" rel="noopener">{t['all_behance']}</a>
 </div>
 <div class="cases">
 {case(c[0])}
 {case(c[1])}
 {case(c[2])}
 </div>
-<div class="more">
-<h3 class="label">{t['more_title']}</h3>
-<ul>
-{more}
-</ul>
-</div>
+<a class="btn btn-outline more" href="{BEHANCE}" target="_blank" rel="noopener">{t['more_title']}</a>
 </div>
 </section>
 
