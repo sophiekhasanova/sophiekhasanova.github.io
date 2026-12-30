@@ -222,7 +222,7 @@ T = {
     ),
 }
 
-VERSION = "24"
+VERSION = "25"
 
 ENERGY = """<div class="energy" role="img" aria-label="{alt}">
 <div class="energy-card">
@@ -369,7 +369,8 @@ def footer(t):
 
 def end(depth):
     up = "../" * depth
-    return f'<script src="{up}js/main.js?v={VERSION}"></script>\n</body>\n</html>\n'
+    return (f'<script data-goatcounter="https://sophiekhasanova.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+            f'<script src="{up}js/main.js?v={VERSION}"></script>\n</body>\n</html>\n')
 
 
 def sheet(t, p, up):

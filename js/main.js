@@ -374,9 +374,29 @@
     });
   }
 
+  function trackClicks() {
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest('a[href^="http"], a[href^="mailto:"], [data-open], [data-copy]');
+      if (!el || !window.goatcounter || !goatcounter.count) return;
+
+      var name;
+      if (el.dataset.open) name = el.dataset.open;
+      else if (el.dataset.copy) name = "copy-email";
+      else if (el.protocol === "mailto:") name = "email";
+      else name = el.hostname.replace("www.", "") + el.pathname.replace(/\/$/, "");
+
+      goatcounter.count({
+        path: name,
+        title: el.textContent.trim().slice(0, 60) || name,
+        event: true,
+      });
+    });
+  }
+
   if (isMobile && header) autoHideHeader();
   setupContactMenu();
   setupAnchorLinks();
+  trackClicks();
 
   var desk = document.querySelector(".desk");
   if (desk) setupDesk(desk);
